@@ -1,61 +1,73 @@
 /**
- * Interactive Choreography:
- * - Scroll-driven Hero & Light-Ring Caption
- * - 3D Flipping & Tilting Executive Card + 3-Mode Spin Switcher
- * - Article Reader Modal & Toast Utilities
+ * Brixly-Style Portfolio Interactive Logic:
+ * - Interactive Hero Showcase Tabs
+ * - Active Navigation Highlight
+ * - 20 Articles Dynamic Filter, Expand & Reader Modal
+ * - Copy Email Toast & Print PDF Resume
  */
 (function () {
   /* ========================================================================
-     1. Navigation & Scroll Choreography
+     1. Interactive Hero Showcase Tabs
      ======================================================================== */
-  const nav = document.getElementById('site-nav');
-  const heroStage = document.getElementById('hero-stage');
-  const heroContent = document.getElementById('hero-content');
-  const ringCaption = document.getElementById('ring-caption');
-  const scrollCue = document.getElementById('scroll-cue');
+  const stageTabs = document.querySelectorAll('.stage-tab');
+  const stageImg = document.getElementById('stage-img');
+  const stagePill = document.getElementById('stage-pill');
+  const stageDesc = document.getElementById('stage-desc');
+
+  const stageData = {
+    workspace: {
+      img: 'assets/hero-workspace.jpg',
+      alt: 'AI 产品经理工作流与项目展示',
+      pill: '0–1 PRODUCT ARCHITECTURE',
+      desc: '<strong>全流程 AI 产品落地：</strong>从一线业务调研、指标口径梳理、防幻觉评测到客户内网安全部署。'
+    },
+    chatbi: {
+      img: 'assets/project-chatbi.svg',
+      alt: '对话式 AI 数据分析与报表平台界面插图',
+      pill: 'CHATBI · 91%+ ACCURACY',
+      desc: '<strong>对话式 AI 查数平台：</strong>沉淀 120+ 核心业务指标，报表制作从半天缩短至 15 分钟，查数准确率 91%+。'
+    },
+    ticket: {
+      img: 'assets/project-ticket.svg',
+      alt: '95598 工单智能分析与投诉预警系统架构插图',
+      pill: '95598 RISK RADAR · -18% COMPLAINTS',
+      desc: '<strong>95598 智能工单预警：</strong>规则兜底 + 预测打分 + 大模型回复，自动分类准确率 93%+，试点投诉量下降 18%。'
+    }
+  };
+
+  stageTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.stage;
+      const item = stageData[key];
+      if (!item) return;
+
+      stageTabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      if (stageImg) {
+        stageImg.style.opacity = '0.35';
+        setTimeout(() => {
+          stageImg.src = item.img;
+          stageImg.alt = item.alt;
+          stageImg.style.opacity = '1';
+        }, 120);
+      }
+      if (stagePill) stagePill.textContent = item.pill;
+      if (stageDesc) stageDesc.innerHTML = item.desc;
+    });
+  });
+
+  /* ========================================================================
+     2. Active Navigation Highlight on Scroll
+     ======================================================================== */
   const navLinks = document.querySelectorAll('.nav-links a');
-  const sections = ['projects-section', 'demo-section', 'resume-section', 'articles-section']
+  const sections = ['pillars-section', 'projects-section', 'demo-section', 'resume-section', 'articles-section']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   function handleScroll() {
-    const y = window.scrollY;
-    if (nav) {
-      nav.classList.toggle('scrolled', y > 40);
-    }
-
-    if (heroStage && heroContent && ringCaption && scrollCue) {
-      const maxScroll = Math.max(1, heroStage.offsetHeight - window.innerHeight);
-      const p = Math.min(1, Math.max(0, y / maxScroll));
-
-      // Hero fades out smoothly during first 35% of scroll
-      const heroOpacity = Math.max(0, 1 - p * 3.1);
-      heroContent.style.opacity = heroOpacity.toFixed(3);
-      heroContent.style.transform = `translateY(${(-p * 60).toFixed(1)}px) scale(${(1 - p * 0.06).toFixed(3)})`;
-      heroContent.style.pointerEvents = heroOpacity < 0.1 ? 'none' : 'auto';
-
-      // Scroll cue fades out early
-      scrollCue.style.opacity = Math.max(0, 1 - p * 5).toFixed(3);
-
-      // Ring caption appears as the ring lights up and camera flies through (p: 0.35 -> 0.88)
-      let capOpacity = 0;
-      if (p > 0.3 && p < 0.92) {
-        if (p < 0.52) {
-          capOpacity = (p - 0.3) / 0.22;
-        } else if (p < 0.72) {
-          capOpacity = 1;
-        } else {
-          capOpacity = (0.92 - p) / 0.2;
-        }
-      }
-      const capScale = 0.92 + Math.min(1, Math.max(0, (p - 0.3) / 0.62)) * 0.16;
-      ringCaption.style.opacity = Math.max(0, Math.min(1, capOpacity)).toFixed(3);
-      ringCaption.style.transform = `scale(${capScale.toFixed(3)})`;
-    }
-
-    // Active nav link highlight
     let currentId = '';
-    const offset = window.innerHeight * 0.35;
+    const offset = window.innerHeight * 0.32;
     for (const sec of sections) {
       const rect = sec.getBoundingClientRect();
       if (rect.top <= offset && rect.bottom >= offset) {
@@ -64,130 +76,12 @@
       }
     }
     navLinks.forEach((link) => {
-      const href = link.getAttribute('href');
-      link.classList.toggle('active', href === `#${currentId}`);
+      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
     });
   }
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
-
-  /* ========================================================================
-     2. 3D Flipping Card + Cursor Tilt + 3-Mode Spin Switcher
-     ======================================================================== */
-  const cardWrapper = document.getElementById('executive-card');
-  const cardSheens = document.querySelectorAll('.card-sheen');
-  const flipBtn = document.getElementById('btn-flip-card');
-  const modeBtns = document.querySelectorAll('.mode-btn');
-
-  const cardModeTag = document.getElementById('card-mode-tag');
-  const cardMetric1Val = document.getElementById('card-m1-val');
-  const cardMetric1Lbl = document.getElementById('card-m1-lbl');
-  const cardMetric2Val = document.getElementById('card-m2-val');
-  const cardMetric2Lbl = document.getElementById('card-m2-lbl');
-  const narrativeTitle = document.getElementById('narrative-title');
-  const narrativeDesc = document.getElementById('narrative-desc');
-
-  const cardModes = {
-    strategy: {
-      tag: 'BI · DATA 0→1',
-      m1Val: '120+',
-      m1Lbl: '沉淀核心业务指标',
-      m2Val: '15 min',
-      m2Lbl: '报表制作从半天缩短',
-      title: '把复杂企业数据与大模型能力，转化为一线真正好用的提效工具',
-      desc: '2 年 AI 产品 0-1 落地经验，计算机科学与技术专业出身。主导过对话式 AI 数据分析平台与 95598 智能工单预警系统，熟悉企业复杂业务场景与内网安全部署。'
-    },
-    architecture: {
-      tag: 'ACCURACY · EVAL',
-      m1Val: '91%+',
-      m1Lbl: 'AI 查数准确率',
-      m2Val: '< 5s',
-      m2Lbl: '平均查询响应',
-      title: '以行业词典与规则约束防幻觉，让 AI 在严肃业务中稳准快',
-      desc: '针对大模型查数易算错、易胡编的痛点，牵头搭建行业词典与统一数据计算标准，并结合“规则兜底 + 预测模型 + 大模型”混合策略，兼顾准确率与成本。'
-    },
-    growth: {
-      tag: 'OPS · RISK CONTROL',
-      m1Val: '93%+',
-      m1Lbl: '工单自动分类准确率',
-      m2Val: '-18%',
-      m2Lbl: '试点区域投诉量下降',
-      title: '强业务落地与结果导向，用数据闭环驱动降本增效',
-      desc: '坚持深入一线网点与业务部门调研，推动两大核心产品共用底层数据规范与大模型底座，使新场景接入成本降低约 40%，支撑多个地市项目快速复制落地。'
-    }
-  };
-
-  let isFlipped = false;
-
-  function toggleFlip() {
-    if (!cardWrapper) return;
-    isFlipped = !isFlipped;
-    cardWrapper.classList.toggle('is-flipped', isFlipped);
-    cardWrapper.style.transform = isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
-  }
-
-  if (cardWrapper) {
-    cardWrapper.addEventListener('click', toggleFlip);
-
-    cardWrapper.addEventListener('pointermove', (e) => {
-      const rect = cardWrapper.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width;
-      const py = (e.clientY - rect.top) / rect.height;
-
-      const rotY = (px - 0.5) * 18;
-      const rotX = (0.5 - py) * 14;
-      const baseY = isFlipped ? 180 : 0;
-
-      cardWrapper.style.transition = 'transform 0.12s ease-out';
-      cardWrapper.style.transform = `rotateY(${baseY + rotY}deg) rotateX(${rotX}deg)`;
-
-      cardSheens.forEach((sheen) => {
-        sheen.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-        sheen.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-      });
-    });
-
-    cardWrapper.addEventListener('pointerleave', () => {
-      cardWrapper.style.transition = 'transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)';
-      cardWrapper.style.transform = isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
-    });
-  }
-
-  if (flipBtn) {
-    flipBtn.addEventListener('click', toggleFlip);
-  }
-
-  modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const modeKey = btn.dataset.mode;
-      const data = cardModes[modeKey];
-      if (!data) return;
-
-      modeBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      // Spin card on mode switch (Salar 3-plan spin feel)
-      if (cardWrapper) {
-        isFlipped = false;
-        cardWrapper.classList.remove('is-flipped', 'is-spinning');
-        void cardWrapper.offsetWidth; // trigger reflow
-        cardWrapper.classList.add('is-spinning');
-        setTimeout(() => {
-          cardWrapper.classList.remove('is-spinning');
-          cardWrapper.style.transform = 'rotateY(0deg)';
-        }, 820);
-      }
-
-      if (cardModeTag) cardModeTag.textContent = data.tag;
-      if (cardMetric1Val) cardMetric1Val.textContent = data.m1Val;
-      if (cardMetric1Lbl) cardMetric1Lbl.textContent = data.m1Lbl;
-      if (cardMetric2Val) cardMetric2Val.textContent = data.m2Val;
-      if (cardMetric2Lbl) cardMetric2Lbl.textContent = data.m2Lbl;
-      if (narrativeTitle) narrativeTitle.textContent = data.title;
-      if (narrativeDesc) narrativeDesc.textContent = data.desc;
-    });
-  });
 
   /* ========================================================================
      3. Dynamic 20 Articles Grid + Category Filter + Reader Modal
@@ -306,8 +200,7 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
-  const copyButtons = document.querySelectorAll('[data-copy]');
-  copyButtons.forEach((btn) => {
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const text = btn.getAttribute('data-copy');
@@ -323,8 +216,6 @@
 
   const printBtn = document.getElementById('btn-print-resume');
   if (printBtn) {
-    printBtn.addEventListener('click', () => {
-      window.print();
-    });
+    printBtn.addEventListener('click', () => window.print());
   }
 })();

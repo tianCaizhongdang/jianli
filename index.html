@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -17,13 +17,14 @@
   <header class="site-nav" id="site-nav">
     <div class="nav-inner">
       <a href="#top" class="nav-brand">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-logo" aria-hidden="true">WY</span>
         <span class="brand-name">王毅 · AI 产品经理</span>
       </a>
 
       <nav aria-label="主导航">
         <ul class="nav-links">
-          <li><a href="#projects-section">核心项目</a></li>
+          <li><a href="#pillars-section">核心能力</a></li>
+          <li><a href="#projects-section">代表项目</a></li>
           <li><a href="#demo-section">产品 Demo</a></li>
           <li><a href="#resume-section">个人简历</a></li>
           <li><a href="#articles-section">深度文章</a></li>
@@ -35,59 +36,110 @@
   </header>
 
   <main id="top">
-    <!-- Hero Band: Clean Headline + Visual Showcase + Scannable KPI Strip -->
+    <!-- Hero Band: Brixly Centered Headline + Interactive Tabbed Showcase Stage -->
     <section class="hero-band">
       <div class="container">
-        <div class="hero-top">
-          <p class="hero-eyebrow">Wang Yi · AI Product Manager · Nanjing</p>
-          <h1 class="hero-title">把大模型能力，<br />真正落进一线业务流里</h1>
+        <div class="hero-center">
+          <div class="hero-eyebrow">Wang Yi · AI Product Manager · 南京</div>
+          <h1 class="hero-title">把大模型能力，<br />做成一线真正好用的 AI 产品</h1>
           <p class="hero-subtitle">
-            你好，我是王毅，计算机科学与技术本科，拥有 2 年企业级 AI 产品 0–1 落地经验。在南京奥途主导过对话式 AI 数据分析平台与 95598 智能工单预警系统，擅长用清晰的数据口径和评测体系解决 AI “答不准”的难题。
+            计算机科学与技术本科，2 年企业级 AI 产品 0–1 落地经验。主导过电力行业对话式 AI 数据分析平台与 95598 智能工单预警系统，擅长用行业词典、混合策略与错题评测体系解决 AI “答不准”的难题。
           </p>
           <div class="hero-actions">
-            <a href="#projects-section" class="btn-primary">浏览核心项目</a>
-            <a href="#resume-section" class="btn-secondary">查看个人简历</a>
+            <a href="#projects-section" class="btn-primary">查看代表项目</a>
+            <a href="app/" target="_blank" rel="noopener" class="btn-secondary">体验我的小产品「嚼两口」→</a>
           </div>
         </div>
 
-        <div class="hero-visual-frame">
-          <img src="assets/hero-workspace.jpg" alt="AI 产品经理工作流与智能数据分析设计插图" />
-        </div>
+        <!-- Interactive Tabbed Product Showcase Window -->
+        <div class="showcase-stage">
+          <div class="stage-toolbar">
+            <div class="stage-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="stage-tabs" role="tablist" aria-label="产品预览切换">
+              <button type="button" class="stage-tab active" data-stage="workspace" role="tab">AI 产品工作流</button>
+              <button type="button" class="stage-tab" data-stage="chatbi" role="tab">对话式 AI 查数平台</button>
+              <button type="button" class="stage-tab" data-stage="ticket" role="tab">95598 工单预警系统</button>
+            </div>
+            <span class="stage-caption-pill" id="stage-pill">0–1 PRODUCT ARCHITECTURE</span>
+          </div>
 
-        <div class="hero-metrics-strip">
-          <div class="metric-pill-card">
-            <div class="metric-pill-val">91%+</div>
-            <div class="metric-pill-lbl">AI 对话查数准确率（初期 ~65%）</div>
+          <div class="stage-viewport">
+            <img id="stage-img" src="assets/hero-workspace.jpg" alt="AI 产品经理工作流与项目展示" />
           </div>
-          <div class="metric-pill-card">
-            <div class="metric-pill-val">15 min</div>
-            <div class="metric-pill-lbl">业务报表制作时间（原需半天）</div>
-          </div>
-          <div class="metric-pill-card">
-            <div class="metric-pill-val">93%+</div>
-            <div class="metric-pill-lbl">95598 工单自动分类准确率</div>
-          </div>
-          <div class="metric-pill-card">
-            <div class="metric-pill-val">-18%</div>
-            <div class="metric-pill-lbl">试点区域客户投诉量同比下降</div>
+
+          <div class="stage-footer-bar">
+            <p class="stage-desc" id="stage-desc">
+              <strong>全流程 AI 产品落地：</strong>从一线业务调研、指标口径梳理、防幻觉评测到客户内网安全部署。
+            </p>
+            <a href="#projects-section" class="btn-secondary" style="padding: 8px 16px; font-size: 0.82rem;">查看项目详情 ↓</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 01: Core Projects (White Background, Alternating Image + Text) -->
-    <section class="band band-white" id="projects-section">
+    <!-- Band 01: Core Pillars & Key Outcomes (Soft Gray Band) -->
+    <section class="band band-soft" id="pillars-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag">01 / CORE VALUE</span>
+          <h2 class="section-title">我能为团队带来的三大核心价值</h2>
+          <p class="section-desc">不空谈概念，聚焦真实业务提效、技术方案对齐与可量化的交付结果。</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">01 / 0–1 落地</div>
+            <h3>企业级 AI 产品全流程经验</h3>
+            <p>2 年 AI 产品实战，主导对话式数据分析与智能工单预警两款核心产品，熟悉需求调研、原型规划到多地市复制推广。</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02 / 懂技术</div>
+            <h3>计算机背景，沟通成本低</h3>
+            <p>计算机科学与技术本科出身，熟悉大模型能力边界与常见提效方法，能与算法、研发高效对齐并快速排查 Bad Case。</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03 / 重结果</div>
+            <h3>强业务落地与内网合规意识</h3>
+            <p>熟悉电力行业复杂业务流、数据脱敏与内网安全部署，擅长用行业词典和错题评测把 AI 转化为真实降本增效成果。</p>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <div class="metric-val">91%+</div>
+            <div class="metric-lbl">AI 查数准确率（初期 ~65%）</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">15 min</div>
+            <div class="metric-lbl">报表制作时长（原需半天）</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">93%+</div>
+            <div class="metric-lbl">95598 工单自动分类准确率</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">-18%</div>
+            <div class="metric-lbl">试点区域投诉量同比下降</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 02: Dark High-Contrast Project Showcase -->
+    <section class="band band-dark" id="projects-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">01 / CORE PROJECTS</span>
+          <span class="section-tag">02 / FEATURED PROJECTS</span>
           <h2 class="section-title">代表项目与落地成果</h2>
           <p class="section-desc">
-            南京奥途信息技术有限公司 · AI 产品经理（2024.10 — 2026.10），依托电力行业内部自研大模型底座，主导两款核心应用从 0 到 1 上线并跨地市复制。
+            南京奥途信息技术有限公司 · AI 产品经理（2024.10 — 2026.10），依托电力行业内部自研大模型底座，主导两款核心应用从 0 到 1 交付。
           </p>
         </div>
 
         <!-- Project 1 -->
-        <article class="project-showcase">
+        <article class="dark-project-card">
           <div class="project-media">
             <img src="assets/project-chatbi.svg" alt="对话式 AI 数据分析与报表平台界面插图" />
           </div>
@@ -95,7 +147,7 @@
             <div class="project-meta">PROJECT 01 · 2024.10 — 2026.10</div>
             <h3 class="project-title">对话式 AI 数据分析与报表平台</h3>
             <p class="project-lead">
-              解决供电公司数据分散、查数慢与手工拼报表易错的痛点，实现“打字就能查数据、自动画图表和一键出报表”。
+              解决供电公司数据分散、领导查数慢、员工手工拼报表耗时易错的痛点，实现“打字就能查数据、自动画图表和出报表”。
             </p>
             <div class="project-kpis">
               <div class="kpi-box">
@@ -112,8 +164,8 @@
               </div>
             </div>
             <ul class="project-points">
-              <li><strong>防幻觉方案：</strong>牵头搭建行业词典与统一数据计算标准，约束 AI 按标准口径取数，查数准确率从 ~65% 提至 <strong>91%+</strong>。</li>
-              <li><strong>核心功能与交付：</strong>规划对话查数、连续追问、异动分析与一键出表，推进客户内网安全部署，支撑后续 <strong>2 个地市项目</strong>快速复制。</li>
+              <li><strong>防出错方案：</strong>牵头搭建行业词典与统一数据计算标准，约束 AI 按标准取数，查数准确率从 ~65% 提至 <strong>91%+</strong>。</li>
+              <li><strong>交付与复用：</strong>规划对话查数、连续追问、异动分析与一键出表，完成客户内网安全部署并支撑后续 <strong>2 个地市项目</strong>快速落地。</li>
             </ul>
             <div class="tag-row">
               <span class="tag">ChatBI</span>
@@ -123,8 +175,8 @@
           </div>
         </article>
 
-        <!-- Project 2 (Reversed) -->
-        <article class="project-showcase reverse">
+        <!-- Project 2 -->
+        <article class="dark-project-card reverse">
           <div class="project-media">
             <img src="assets/project-ticket.svg" alt="95598 工单智能分析与投诉预警系统架构插图" />
           </div>
@@ -149,8 +201,8 @@
               </div>
             </div>
             <ul class="project-points">
-              <li><strong>混合策略设计：</strong>采用“固定规则兜底高危红线 + 预测模型打分 + 大模型理解与写回复”，跑通“预警 → 派单 → 反馈”闭环。</li>
-              <li><strong>多源打通与试点：</strong>打通工单、停电、电费数据并完成隐私脱敏；在 <strong>3 个重点网点</strong>试点，高风险预警命中率达 <strong>78%+</strong>。</li>
+              <li><strong>组合策略：</strong>采用“固定规则兜底高危红线 + 预测模型打分 + 大模型理解与写回复”，跑通“预警 → 派单 → 反馈”闭环。</li>
+              <li><strong>试点验证：</strong>打通工单、停电、电费数据并完成隐私脱敏；在 <strong>3 个重点网点</strong>试点，高风险预警命中率达 <strong>78%+</strong>。</li>
             </ul>
             <div class="tag-row">
               <span class="tag">智能工单</span>
@@ -162,13 +214,13 @@
       </div>
     </section>
 
-    <!-- Band 02: Personal Product Demo (Soft Warm Tint) -->
-    <section class="band band-soft" id="demo-section">
+    <!-- Band 03: Personal Product Demo + Resume (Crisp White Band) -->
+    <section class="band band-white" id="demo-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">02 / PRODUCT DEMO</span>
+          <span class="section-tag">03 / PRODUCT DEMO</span>
           <h2 class="section-title">我自己做的小产品</h2>
-          <p class="section-desc">工作之外动手做的一个情绪陪伴小工具，点开即可直接体验。</p>
+          <p class="section-desc">工作之外动手做的一个情绪陪伴小工具，点开就能直接体验。</p>
         </div>
 
         <a class="demo-card" href="app/" target="_blank" rel="noopener" aria-label="打开体验 嚼两口">
@@ -185,14 +237,13 @@
       </div>
     </section>
 
-    <!-- Band 03: Resume & Advantages (White Background) -->
-    <section class="band band-white" id="resume-section">
+    <section class="band band-white" id="resume-section" style="padding-top: 24px;">
       <div class="container">
         <div class="resume-header-bar">
           <div class="section-header">
-            <span class="section-tag">03 / CURRICULUM VITAE</span>
-            <h2 class="section-title">个人简历与核心优势</h2>
-            <p class="section-desc">结构化概览教育背景、AI 产品能力与个人特点，支持一键打印或导出 PDF。</p>
+            <span class="section-tag">04 / CURRICULUM VITAE</span>
+            <h2 class="section-title">个人简历概览</h2>
+            <p class="section-desc">结构化呈现基本信息、能力矩阵与核心优势，支持一键导出 PDF 简历。</p>
           </div>
           <div class="no-print">
             <button type="button" class="btn-primary" id="btn-print-resume">打印 / 导出 PDF 简历</button>
@@ -264,11 +315,11 @@
       </div>
     </section>
 
-    <!-- Band 04: 20 Articles (Alabaster Background) -->
-    <section class="band band-alabaster" id="articles-section">
+    <!-- Band 04: 20 Articles (Soft Gray Band) -->
+    <section class="band band-soft" id="articles-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">04 / WRITING &amp; NOTES</span>
+          <span class="section-tag">05 / WRITING &amp; NOTES</span>
           <h2 class="section-title">深度文章与实践笔记（2025 — 2026）</h2>
           <p class="section-desc">
             按时间线记录这两年在电力行业 AI 落地、Agent / RAG 实践与行业观察中的真实复盘，共 20 篇，点击卡片阅读全文。
@@ -301,7 +352,7 @@
       </div>
       <div class="footer-links">
         <a href="https://github.com/tianCaizhongdang/jianli" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="#projects-section">核心项目</a>
+        <a href="#projects-section">代表项目</a>
         <a href="#resume-section">个人简历</a>
         <a href="#articles-section">深度文章</a>
       </div>
