@@ -959,6 +959,42 @@ main {
    Chapter 5: Articles & Writing
    ========================================================================== */
 
+.articles-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(14, 19, 29, 0.65);
+  color: var(--text-secondary);
+  font-size: 0.825rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: rgba(230, 200, 158, 0.16);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.articles-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
 .articles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

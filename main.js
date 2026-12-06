@@ -190,74 +190,29 @@
   });
 
   /* ========================================================================
-     3. Articles Reader Modal
+     3. Dynamic 20 Articles Grid + Category Filter + Reader Modal
      ======================================================================== */
-  const articlesData = {
-    agentic: {
-      meta: 'AI 产品架构 · 2026.02 · 阅读约 6 分钟',
-      title: '从 Prompt 到 Agentic Workflow：企业级 AI 产品的交互范式演进',
-      body: `
-        <p>过去两年，绝大多数 AI 产品都停留在“对话框（Chat UI）”的舒适区里。但当我们将大模型真正引入企业级复杂业务流时，很快会发现：对话框对探索性问题很友好，却极不适合高频、确定性要求高的生产任务。</p>
-        <h4>一、为什么纯对话交互会在生产环境碰壁？</h4>
-        <p>用户在处理审批、数据分析、研报撰写或工单流转时，并不想每次都重新组织一段 300 字的 Prompt。他们需要的是<strong>可预测的输入边界、可视化的中间状态，以及随时可介入的人机协同节点（Human-in-the-loop）</strong>。</p>
-        <h4>二、从“单轮生成”到“任务编排”的三层设计</h4>
-        <p>在主导企业级 Agent 平台重构时，我们将交互拆解为三层：意图路由层（自动识别任务类型并匹配标准 SOP）、执行透明层（实时展示工具调用、检索来源与置信度）、结果交付层（直接生成可编辑的结构化文档或触发下游 API）。</p>
-        <h4>三、产品经理的新职责：定义“确定性边界”</h4>
-        <p>优秀的 AI 产品经理不是追求让模型无所不能，而是精准划定哪些环节交给模型发散，哪些环节用规则引擎和强约束 Schema 兜底。只有把不确定性关进可控的笼子里，企业客户才敢把核心业务交给 AI。</p>
-      `
-    },
-    evals: {
-      meta: '评测与数据飞轮 · 2025.11 · 阅读约 5 分钟',
-      title: 'AI 产品的评测护城河：如何构建可量化的 Eval 体系',
-      body: `
-        <p>在传统软件时代，功能上线前跑通单元测试和集成测试就能保证 99% 的稳定性；但在大模型时代，改一句 System Prompt 或升级一次基座模型，都可能导致原本表现良好的高频场景出现隐蔽退化。</p>
-        <h4>一、告别“肉眼抽查（Vibe Check）”</h4>
-        <p>很多团队在早期依赖产品经理凭感觉测 10 条 Case 就决定发版。这种方式在冷启动阶段很快，但一旦进入规模化迭代，就会陷入“修好 A 问题、破坏 B 场景”的死循环。</p>
-        <h4>二、三层黄金评测集（Golden Dataset）</h4>
-        <p>我们在实践中沉淀了三层评测集：第一层是 200 条核心红线 Case（每次提交必跑，覆盖安全、格式与核心事实）；第二层是 1500 条真实线上脱敏 Bad Case 回流集；第三层是 LLM-as-a-Judge 配合人工盲测的体验打分体系。</p>
-        <h4>三、让评测指标直接挂钩业务北极星</h4>
-        <p>Eval 的终点不是离线的准确率数字，而是与线上“采纳率”“二次编辑率”建立强相关性。当离线分数提升 3% 能够稳定预测线上采纳率提升 1.5% 时，团队就拥有了真正的迭代加速度。</p>
-      `
-    },
-    multimodal: {
-      meta: '多模态体验 · 2025.08 · 阅读约 4 分钟',
-      title: '多模态时代的产品直觉：延迟、成本与体验的三角博弈',
-      body: `
-        <p>当语音、图像与实时视频流同时成为输入模态，AI 产品的交互上限被彻底打开，但工程约束也随之成倍放大。</p>
-        <h4>一、感知延迟比绝对延迟更重要</h4>
-        <p>在实时语音与视觉辅助场景中，首字响应时间（TTFT）超过 800ms 就会让用户产生明显的“卡顿感”。通过流式分段渲染、意图预判以及轻量级小模型前置路由，我们可以在不牺牲最终回答质量的前提下，把用户的体感等待压缩一半以上。</p>
-        <h4>二、分级路由（Model Routing）控制单位经济模型</h4>
-        <p>并非每个请求都需要调用最昂贵的旗舰模型。将 70% 的常规分类、抽取与改写任务分流至微调后的轻量模型，把旗舰模型留给高价值复杂推理，往往能让单次会话成本下降 60% 以上，同时显著提升响应速度。</p>
-      `
-    },
-    copilot: {
-      meta: '0→1 复盘 · 2025.04 · 阅读约 5 分钟',
-      title: '0→1 落地 AI Copilot 的 5 个反直觉教训',
-      body: `
-        <p>从立项到突破百万活跃用户，我们在打造垂直领域 AI Copilot 的过程中踩过不少坑，其中有几个结论与最初的直觉截然相反。</p>
-        <h4>1. 用户不需要“空白输入框”，需要“一键触发的上下文动作”</h4>
-        <p>把 Copilot 藏在侧边栏里等用户提问，渗透率往往不到 8%；但当我们将高频能力直接嵌入用户选中文本、查看表格或切换状态的瞬间，使用率立刻跃升了 4 倍。</p>
-        <h4>2. 适度展示“思考过程”能显著提升信任感</h4>
-        <p>当模型给出关键结论时，附带可点击溯源的引用片段和简短推理路径，即使偶尔出现偏差，用户也更愿意修正而非直接放弃产品。</p>
-        <h4>3. 留存的关键不是“第一次惊艳”，而是“第十次依然省心”</h4>
-        <p>决定 AI 产品生死的，永远是它能否无缝融入用户原有的工作习惯，成为像水电一样稳定、安静、随时待命的生产力底座。</p>
-      `
-    }
-  };
+  const articlesList = Array.isArray(window.ARTICLES_LIST) ? window.ARTICLES_LIST : [];
+  const articlesGrid = document.getElementById('articles-grid');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const moreWrap = document.getElementById('articles-more-wrap');
+  const toggleArticlesBtn = document.getElementById('btn-toggle-articles');
 
   const modalOverlay = document.getElementById('article-modal');
   const modalMeta = document.getElementById('modal-meta');
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
   const modalClose = document.getElementById('modal-close');
-  const articleCards = document.querySelectorAll('.article-card');
 
-  function openArticle(key) {
-    const data = articlesData[key];
-    if (!data || !modalOverlay) return;
-    modalMeta.textContent = data.meta;
-    modalTitle.textContent = data.title;
-    modalBody.innerHTML = data.body;
+  let activeCategory = 'all';
+  let showAllArticles = false;
+  const INITIAL_VISIBLE = 6;
+
+  function openArticle(article) {
+    if (!article || !modalOverlay) return;
+    modalMeta.textContent = `${article.category} · ${article.date} · 阅读约 ${article.readTime}`;
+    modalTitle.textContent = article.title;
+    modalBody.innerHTML = article.body;
     modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -268,9 +223,64 @@
     document.body.style.overflow = '';
   }
 
-  articleCards.forEach((card) => {
-    card.addEventListener('click', () => openArticle(card.dataset.article));
+  function renderArticles() {
+    if (!articlesGrid) return;
+    const filtered = activeCategory === 'all'
+      ? articlesList
+      : articlesList.filter((item) => item.category === activeCategory);
+
+    const visibleItems = showAllArticles ? filtered : filtered.slice(0, INITIAL_VISIBLE);
+    articlesGrid.innerHTML = '';
+
+    visibleItems.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'article-card';
+      btn.innerHTML = `
+        <div>
+          <div class="article-meta">
+            <span class="article-category">${item.category}</span>
+            <span>${item.date} · ${item.readTime}</span>
+          </div>
+          <h3 class="article-title">${item.title}</h3>
+          <p class="article-excerpt">${item.excerpt}</p>
+        </div>
+        <span class="article-read-more">阅读全文 →</span>
+      `;
+      btn.addEventListener('click', () => openArticle(item));
+      articlesGrid.appendChild(btn);
+    });
+
+    if (moreWrap && toggleArticlesBtn) {
+      if (filtered.length <= INITIAL_VISIBLE) {
+        moreWrap.style.display = 'none';
+      } else {
+        moreWrap.style.display = 'flex';
+        toggleArticlesBtn.textContent = showAllArticles
+          ? '收起部分文章'
+          : `展开全部 ${filtered.length} 篇文章`;
+      }
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.category || 'all';
+      showAllArticles = activeCategory !== 'all';
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderArticles();
+    });
   });
+
+  if (toggleArticlesBtn) {
+    toggleArticlesBtn.addEventListener('click', () => {
+      showAllArticles = !showAllArticles;
+      renderArticles();
+    });
+  }
+
+  renderArticles();
 
   if (modalClose) modalClose.addEventListener('click', closeArticle);
   if (modalOverlay) {

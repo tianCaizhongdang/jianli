@@ -326,68 +326,24 @@
       <div class="container">
         <div class="section-header">
           <span class="section-index">04 / WRITING &amp; ESSAYS</span>
-          <h2 class="section-title">深度文章与思考</h2>
+          <h2 class="section-title">深度文章与实践笔记（2025 — 2026）</h2>
           <p class="section-desc">
-            记录我在大模型产品设计、Agent 编排、评测体系与商业化实践中的一线复盘。点击任意卡片展开全文阅读。
+            记录我这两年在电力行业 AI 落地、Agent / RAG 实践与行业观察中的真实思考和踩坑复盘。按时间线整理共 20 篇，点击任意卡片即可阅读全文。
           </p>
         </div>
 
-        <div class="articles-grid">
-          <button type="button" class="article-card" data-article="agentic">
-            <div>
-              <div class="article-meta">
-                <span class="article-category">AI 产品架构</span>
-                <span>2026.02 · 6 min</span>
-              </div>
-              <h3 class="article-title">从 Prompt 到 Agentic Workflow：企业级 AI 产品的交互范式演进</h3>
-              <p class="article-excerpt">
-                为什么纯对话 UI 在生产环境频频碰壁？拆解意图路由、执行透明化与人机协同节点的三层交互设计。
-              </p>
-            </div>
-            <span class="article-read-more">阅读全文 →</span>
-          </button>
+        <div class="articles-filter-bar" id="articles-filter-bar" role="tablist" aria-label="文章分类筛选">
+          <button type="button" class="filter-btn active" data-category="all" role="tab">全部（20）</button>
+          <button type="button" class="filter-btn" data-category="电力行业 AI" role="tab">电力行业 AI</button>
+          <button type="button" class="filter-btn" data-category="Agent 与 RAG" role="tab">Agent 与 RAG</button>
+          <button type="button" class="filter-btn" data-category="AI 行业观察" role="tab">AI 行业观察</button>
+          <button type="button" class="filter-btn" data-category="产品踩坑复盘" role="tab">产品踩坑复盘</button>
+        </div>
 
-          <button type="button" class="article-card" data-article="evals">
-            <div>
-              <div class="article-meta">
-                <span class="article-category">评测与数据飞轮</span>
-                <span>2025.11 · 5 min</span>
-              </div>
-              <h3 class="article-title">AI 产品的评测护城河：如何构建可量化的 Eval 体系</h3>
-              <p class="article-excerpt">
-                告别“肉眼抽查（Vibe Check）”，通过三层黄金评测集将离线准确率与线上业务北极星指标强绑定。
-              </p>
-            </div>
-            <span class="article-read-more">阅读全文 →</span>
-          </button>
+        <div class="articles-grid" id="articles-grid"></div>
 
-          <button type="button" class="article-card" data-article="multimodal">
-            <div>
-              <div class="article-meta">
-                <span class="article-category">多模态体验</span>
-                <span>2025.08 · 4 min</span>
-              </div>
-              <h3 class="article-title">多模态时代的产品直觉：延迟、成本与体验的三角博弈</h3>
-              <p class="article-excerpt">
-                探讨感知延迟优化与大小模型分级路由（Model Routing），如何在不牺牲质量的前提下把推理成本砍半。
-              </p>
-            </div>
-            <span class="article-read-more">阅读全文 →</span>
-          </button>
-
-          <button type="button" class="article-card" data-article="copilot">
-            <div>
-              <div class="article-meta">
-                <span class="article-category">0→1 复盘</span>
-                <span>2025.04 · 5 min</span>
-              </div>
-              <h3 class="article-title">0→1 落地 AI Copilot 的 5 个反直觉教训</h3>
-              <p class="article-excerpt">
-                从立项到百万级 DAU：为什么用户不需要空白输入框，以及如何靠“第十次依然省心”赢下长期留存。
-              </p>
-            </div>
-            <span class="article-read-more">阅读全文 →</span>
-          </button>
+        <div class="articles-more-wrap" id="articles-more-wrap">
+          <button type="button" class="btn-secondary" id="btn-toggle-articles">展开全部 20 篇文章</button>
         </div>
       </div>
     </section>
@@ -423,6 +379,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="scene.js"></script>
+  <script src="articles.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
