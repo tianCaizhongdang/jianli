@@ -110,6 +110,7 @@
                   ? '用注册时设置的账号和密码登录（演示账号：13800000001，密码 Sx123456）。'
                   : '注册需要账号、密码和验证码；验证码填完后点下方按钮即可。') +
                 '<div style="margin-top:8px"><button class="btn xs soft" data-act="auth.fill">一键填入演示账号</button></div>' +
+                '<div style="margin-top:8px"><button class="btn xs ghost" data-act="app.guest">先逛逛，不登录（游客模式）</button></div>' +
               '</div>' +
             '</div>' +
           '</div>' +
