@@ -14,7 +14,7 @@
   const ringCaption = document.getElementById('ring-caption');
   const scrollCue = document.getElementById('scroll-cue');
   const navLinks = document.querySelectorAll('.nav-links a');
-  const sections = ['card-section', 'experience-section', 'resume-section', 'articles-section']
+  const sections = ['projects-section', 'demo-section', 'resume-section', 'articles-section']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 

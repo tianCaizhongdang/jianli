@@ -3,272 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>王毅 · AI 产品经理个人主页与数字名片</title>
-  <meta name="description" content="王毅（AI 产品经理）个人网站 — 专注企业级大模型应用、对话式 AI 数据分析与智能工单预警系统 0-1 落地。" />
+  <title>王毅 · AI 产品经理个人主页</title>
+  <meta name="description" content="王毅（AI 产品经理）个人网站 — 2 年企业级 AI 产品 0-1 落地经验，主导电力行业对话式 AI 数据分析与 95598 智能工单预警系统。" />
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Live 3D Salt Flat Dusk & Light Ring WebGL Canvas -->
-  <canvas id="salar-canvas" aria-hidden="true"></canvas>
-  <div class="vignette-overlay" aria-hidden="true"></div>
-
-  <!-- Navigation -->
+  <!-- Sticky Top Navigation -->
   <header class="site-nav" id="site-nav">
-    <a href="#hero-stage" class="nav-brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">WANG YI · AI PM</span>
-    </a>
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">王毅 · AI 产品经理</span>
+      </a>
 
-    <nav aria-label="主导航">
-      <ul class="nav-links">
-        <li><a href="#card-section">3D 名片</a></li>
-        <li><a href="#experience-section">工作经历</a></li>
-        <li><a href="#demo-section">产品 Demo</a></li>
-        <li><a href="#resume-section">个人简历</a></li>
-        <li><a href="#articles-section">深度文章</a></li>
-      </ul>
-    </nav>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="#projects-section">核心项目</a></li>
+          <li><a href="#demo-section">产品 Demo</a></li>
+          <li><a href="#resume-section">个人简历</a></li>
+          <li><a href="#articles-section">深度文章</a></li>
+        </ul>
+      </nav>
 
-    <button type="button" class="nav-cta" data-copy="3503707846@qq.com">联系我</button>
+      <button type="button" class="nav-cta" data-copy="3503707846@qq.com">复制邮箱联系</button>
+    </div>
   </header>
 
-  <main>
-    <!-- Chapter 1: Hero & Scroll-Driven Light Ring Flight-Through -->
-    <section class="hero-stage" id="hero-stage">
-      <div class="hero-sticky">
-        <div class="hero-content" id="hero-content">
-          <p class="hero-eyebrow">AI Product Manager · LLM &amp; Agentic Systems</p>
-          <h1 class="hero-title">在不确定性中，<br />构建安静而笃定的 AI 产品</h1>
+  <main id="top">
+    <!-- Hero Band: Clean Headline + Visual Showcase + Scannable KPI Strip -->
+    <section class="hero-band">
+      <div class="container">
+        <div class="hero-top">
+          <p class="hero-eyebrow">Wang Yi · AI Product Manager · Nanjing</p>
+          <h1 class="hero-title">把大模型能力，<br />真正落进一线业务流里</h1>
           <p class="hero-subtitle">
-            移动指针轻触黄昏盐湖水面，向下滚动逐点点亮光环并穿越其中，探索我的 3D 数字名片、核心履历与产品思考。
+            你好，我是王毅，计算机科学与技术本科，拥有 2 年企业级 AI 产品 0–1 落地经验。在南京奥途主导过对话式 AI 数据分析平台与 95598 智能工单预警系统，擅长用清晰的数据口径和评测体系解决 AI “答不准”的难题。
           </p>
           <div class="hero-actions">
-            <a href="#card-section" class="btn-primary">探索 3D 名片</a>
-            <a href="#resume-section" class="btn-secondary">查看完整简历</a>
+            <a href="#projects-section" class="btn-primary">浏览核心项目</a>
+            <a href="#resume-section" class="btn-secondary">查看个人简历</a>
           </div>
         </div>
 
-        <!-- Mid-scroll Light Ring Flight-Through Caption -->
-        <div class="ring-caption" id="ring-caption" aria-hidden="true">
-          <span class="ring-caption-label">THRESHOLD · 穿越光环</span>
-          <p class="ring-caption-text">从模型能力边界，抵达真实产品价值</p>
+        <div class="hero-visual-frame">
+          <img src="assets/hero-workspace.jpg" alt="AI 产品经理工作流与智能数据分析设计插图" />
         </div>
 
-        <div class="scroll-cue" id="scroll-cue">
-          <span>向下滚动 · 点亮光环</span>
-          <span class="scroll-line" aria-hidden="true"></span>
+        <div class="hero-metrics-strip">
+          <div class="metric-pill-card">
+            <div class="metric-pill-val">91%+</div>
+            <div class="metric-pill-lbl">AI 对话查数准确率（初期 ~65%）</div>
+          </div>
+          <div class="metric-pill-card">
+            <div class="metric-pill-val">15 min</div>
+            <div class="metric-pill-lbl">业务报表制作时间（原需半天）</div>
+          </div>
+          <div class="metric-pill-card">
+            <div class="metric-pill-val">93%+</div>
+            <div class="metric-pill-lbl">95598 工单自动分类准确率</div>
+          </div>
+          <div class="metric-pill-card">
+            <div class="metric-pill-val">-18%</div>
+            <div class="metric-pill-lbl">试点区域客户投诉量同比下降</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 2: 3D Flipping Executive Card -->
-    <section class="section section-backdrop" id="card-section">
+    <!-- Band 01: Core Projects (White Background, Alternating Image + Text) -->
+    <section class="band band-white" id="projects-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-index">01 / DIGITAL IDENTITY</span>
-          <h2 class="section-title">3D 翻转数字名片</h2>
+          <span class="section-tag">01 / CORE PROJECTS</span>
+          <h2 class="section-title">代表项目与落地成果</h2>
           <p class="section-desc">
-            点击名片翻转查看核心能力与联系方式，或切换下方三个视角，旋转浏览我在产品战略、AI 架构与增长落地维度的代表成果。
+            南京奥途信息技术有限公司 · AI 产品经理（2024.10 — 2026.10），依托电力行业内部自研大模型底座，主导两款核心应用从 0 到 1 上线并跨地市复制。
           </p>
         </div>
 
-        <div class="card-showcase-grid">
-          <div class="card-stage">
-            <div class="card-3d-wrapper" id="executive-card" role="button" tabindex="0" aria-label="点击翻转 3D 名片">
-              <!-- Card Front -->
-              <div class="card-face card-front">
-                <div class="card-sheen"></div>
-                <div class="card-top-row">
-                  <div class="card-chip" aria-hidden="true"></div>
-                  <span class="card-mode-tag" id="card-mode-tag">BI · DATA 0→1</span>
-                </div>
-
-                <div class="card-identity">
-                  <div class="card-name">王毅 · Wang Yi</div>
-                  <div class="card-role">AI 产品经理 · AI Product Manager</div>
-                </div>
-
-                <div class="card-bottom-row">
-                  <div class="card-metric-group">
-                    <div>
-                      <div class="card-metric-val" id="card-m1-val">120+</div>
-                      <div class="card-metric-lbl" id="card-m1-lbl">沉淀核心业务指标</div>
-                    </div>
-                    <div>
-                      <div class="card-metric-val" id="card-m2-val">15 min</div>
-                      <div class="card-metric-lbl" id="card-m2-lbl">报表制作从半天缩短</div>
-                    </div>
-                  </div>
-                  <span class="card-flip-hint">点击翻转 ↻</span>
-                </div>
-              </div>
-
-              <!-- Card Back -->
-              <div class="card-face card-back">
-                <div class="card-sheen"></div>
-                <div class="card-top-row">
-                  <span class="card-mode-tag">CAPABILITY MATRIX</span>
-                  <span class="card-flip-hint">返回正面 ↺</span>
-                </div>
-
-                <div class="card-back-grid">
-                  <div class="card-skill-item">
-                    <div class="card-skill-title">对话式 AI 数据分析</div>
-                    <div class="card-skill-sub">行业词典 · 指标口径 · 自动图表</div>
-                  </div>
-                  <div class="card-skill-item">
-                    <div class="card-skill-title">智能工单与风控预警</div>
-                    <div class="card-skill-sub">规则兜底 · 预测模型 · 大模型理解</div>
-                  </div>
-                  <div class="card-skill-item">
-                    <div class="card-skill-title">防幻觉与效果评测</div>
-                    <div class="card-skill-sub">准确率 91%+ · 错题集持续优化</div>
-                  </div>
-                  <div class="card-skill-item">
-                    <div class="card-skill-title">企业级内网落地</div>
-                    <div class="card-skill-sub">隐私脱敏 · 底座复用 · 地市推广</div>
-                  </div>
-                </div>
-
-                <div class="card-contact-row">
-                  <span>3503707846@qq.com</span>
-                  <span>南京 · 计算机本科</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3-Mode Spin Switcher -->
-            <div class="mode-switcher" role="tablist" aria-label="名片视角切换">
-              <button type="button" class="mode-btn active" data-mode="strategy" role="tab">数据分析</button>
-              <button type="button" class="mode-btn" data-mode="architecture" role="tab">防幻觉评测</button>
-              <button type="button" class="mode-btn" data-mode="growth" role="tab">工单风控</button>
-            </div>
+        <!-- Project 1 -->
+        <article class="project-showcase">
+          <div class="project-media">
+            <img src="assets/project-chatbi.svg" alt="对话式 AI 数据分析与报表平台界面插图" />
           </div>
-
-          <div class="card-narrative">
-            <h3 id="narrative-title">把复杂企业数据与大模型能力，转化为一线真正好用的提效工具</h3>
-            <p id="narrative-desc">
-              2 年 AI 产品 0-1 落地经验，计算机科学与技术专业出身。主导过对话式 AI 数据分析平台与 95598 智能工单预警系统，熟悉企业复杂业务场景与内网安全部署。
+          <div class="project-content">
+            <div class="project-meta">PROJECT 01 · 2024.10 — 2026.10</div>
+            <h3 class="project-title">对话式 AI 数据分析与报表平台</h3>
+            <p class="project-lead">
+              解决供电公司数据分散、查数慢与手工拼报表易错的痛点，实现“打字就能查数据、自动画图表和一键出报表”。
             </p>
-            <ul class="card-highlights">
-              <li><strong>AI 产品 0-1 落地经验：</strong>主导过对话式数据分析、智能工单预警两款核心产品，熟悉从需求调研到上线推广的全流程。</li>
-              <li><strong>懂技术、沟通成本低：</strong>计算机专业出身，了解大模型的能力边界和常见提效方法，能和算法、研发团队顺畅对齐方案，快速排查并解决 AI 答不准的问题。</li>
-              <li><strong>强业务落地与结果导向：</strong>熟悉企业复杂业务场景和内网安全部署，擅长通过数据梳理和效果测试，把 AI 能力真正转化为降本增效的业务成果。</li>
+            <div class="project-kpis">
+              <div class="kpi-box">
+                <div class="kpi-val">120+</div>
+                <div class="kpi-lbl">核心业务指标</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">&lt; 5s</div>
+                <div class="kpi-lbl">平均查询响应</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">150+ 人</div>
+                <div class="kpi-lbl">覆盖管理与骨干</div>
+              </div>
+            </div>
+            <ul class="project-points">
+              <li><strong>防幻觉方案：</strong>牵头搭建行业词典与统一数据计算标准，约束 AI 按标准口径取数，查数准确率从 ~65% 提至 <strong>91%+</strong>。</li>
+              <li><strong>核心功能与交付：</strong>规划对话查数、连续追问、异动分析与一键出表，推进客户内网安全部署，支撑后续 <strong>2 个地市项目</strong>快速复制。</li>
             </ul>
-            <div class="card-actions-inline">
-              <button type="button" class="btn-primary" id="btn-flip-card">翻转查看背面</button>
-              <button type="button" class="btn-secondary" data-copy="3503707846@qq.com">复制联系邮箱</button>
+            <div class="tag-row">
+              <span class="tag">ChatBI</span>
+              <span class="tag">行业词典约束</span>
+              <span class="tag">内网安全部署</span>
             </div>
           </div>
-        </div>
+        </article>
+
+        <!-- Project 2 (Reversed) -->
+        <article class="project-showcase reverse">
+          <div class="project-media">
+            <img src="assets/project-ticket.svg" alt="95598 工单智能分析与投诉预警系统架构插图" />
+          </div>
+          <div class="project-content">
+            <div class="project-meta">PROJECT 02 · 2024.10 — 2026.10</div>
+            <h3 class="project-title">95598 工单智能分析与投诉预警系统</h3>
+            <p class="project-lead">
+              针对客服工单量大、纯人工分类耗时且投诉只能事后补救的问题，打造工单自动处理与投诉风险提前预警闭环。
+            </p>
+            <div class="project-kpis">
+              <div class="kpi-box">
+                <div class="kpi-val">92%</div>
+                <div class="kpi-lbl">高危工单识别率</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">-35%</div>
+                <div class="kpi-lbl">单笔处理时长</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">-40%</div>
+                <div class="kpi-lbl">新场景接入成本</div>
+              </div>
+            </div>
+            <ul class="project-points">
+              <li><strong>混合策略设计：</strong>采用“固定规则兜底高危红线 + 预测模型打分 + 大模型理解与写回复”，跑通“预警 → 派单 → 反馈”闭环。</li>
+              <li><strong>多源打通与试点：</strong>打通工单、停电、电费数据并完成隐私脱敏；在 <strong>3 个重点网点</strong>试点，高风险预警命中率达 <strong>78%+</strong>。</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">智能工单</span>
+              <span class="tag">规则 + 预测 + LLM</span>
+              <span class="tag">底座复用</span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 3: Work Experience -->
-    <section class="section section-backdrop" id="experience-section">
+    <!-- Band 02: Personal Product Demo (Soft Warm Tint) -->
+    <section class="band band-soft" id="demo-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-index">02 / EXPERIENCE</span>
-          <h2 class="section-title">工作经历与核心项目</h2>
-          <p class="section-desc">
-            南京奥途信息技术有限公司 · AI 产品经理（2024.10 — 2026.10），深耕电力行业企业级大模型应用，主导两款核心 AI 产品从 0 到 1 落地与规模化复用。
-          </p>
-        </div>
-
-        <div class="timeline">
-          <article class="exp-card">
-            <div class="exp-meta">
-              <span class="exp-period">2024.10 — 2026.10</span>
-              <div class="exp-company">南京奥途信息技术有限公司</div>
-              <div class="exp-location">项目一 · AI 产品经理</div>
-            </div>
-            <div class="exp-body">
-              <h3>对话式 AI 数据分析与报表平台</h3>
-              <p class="exp-summary">
-                <strong>项目背景：</strong>供电公司数据分散在多个系统中，领导查数慢、员工手工拼报表耗时易错。本项目基于大模型打造对话式数据分析工具，实现“打字就能查数据、自动画图表和出报表”。
-              </p>
-              <ul class="exp-bullets">
-                <li><strong>需求与指标梳理：</strong>访谈管理层及业务部门，梳理高频查数场景，明确产品功能边界，输出需求文档与原型。</li>
-                <li><strong>防出错方案设计：</strong>针对 AI 查数容易算错或胡编的问题，牵头搭建行业词典和统一的数据计算标准，约束 AI 按标准取数。</li>
-                <li><strong>核心功能规划：</strong>设计对话查数、连续追问、自动生成图表、数据异动原因分析及一键出报表等核心功能。</li>
-                <li><strong>效果评测与落地：</strong>制定准确率、响应速度等验收标准，持续收集错题优化效果，协调研发推进客户内网安全部署。</li>
-                <li><strong>项目成果：</strong>沉淀 <strong>120+ 个</strong>核心业务指标，报表制作时间从<strong>半天缩短至 15 分钟</strong>，覆盖管理层及业务骨干 <strong>150+ 人</strong>；查数准确率从初期 ~65% 提升至 <strong>91%+</strong>，平均响应控制在 <strong>5 秒以内</strong>；沉淀可复制标准方案，支撑后续 <strong>2 个地市项目</strong>快速落地。</li>
-              </ul>
-              <div class="exp-tags">
-                <span class="tag">ChatBI</span>
-                <span class="tag">行业词典与口径约束</span>
-                <span class="tag">自动化图表与报表</span>
-                <span class="tag">内网安全部署</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-meta">
-              <span class="exp-period">2024.10 — 2026.10</span>
-              <div class="exp-company">南京奥途信息技术有限公司</div>
-              <div class="exp-location">项目二 · AI 产品经理</div>
-            </div>
-            <div class="exp-body">
-              <h3>95598 工单智能分析与投诉预警系统</h3>
-              <p class="exp-summary">
-                <strong>项目背景：</strong>供电公司客服工单量大，分类与回复全靠人工，且投诉只能事后补救。本项目结合大模型与预测模型，实现工单自动处理与投诉风险提前预警。
-              </p>
-              <ul class="exp-bullets">
-                <li><strong>流程与模块设计：</strong>调研客服与一线网点流程，规划工单自动处理（分类、情绪识别、回复建议）、投诉风险预警及热点分析三大模块。</li>
-                <li><strong>组合策略设计：</strong>结合效果与成本，用“固定规则兜底高危红线 + 预测模型打分 + 大模型理解文本与写回复”，跑通“提前预警 → 派单处理 → 反馈优化”闭环。</li>
-                <li><strong>数据打通与试点：</strong>打通工单、停电、电费等多类数据并做好客户隐私脱敏；组织 3 个重点网点试点，根据一线反馈持续调优预警准度。</li>
-                <li><strong>项目成果：</strong>工单自动分类准确率达 <strong>93%+</strong>，单笔工单平均处理时长缩短 <strong>35%</strong>；高危敏感工单识别率达 <strong>92%</strong>，高风险客户提前预警命中率达 <strong>78%+</strong>，试点区域投诉量同比下降 <strong>18%</strong>；与数据分析平台共用底座，新场景接入成本降低约 <strong>40%</strong>。</li>
-              </ul>
-              <div class="exp-tags">
-                <span class="tag">智能工单</span>
-                <span class="tag">投诉风险预警</span>
-                <span class="tag">规则 + 预测 + LLM 混合策略</span>
-                <span class="tag">底座复用</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 4: Personal Product Demo -->
-    <section class="section section-backdrop" id="demo-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index">03 / PRODUCT DEMO</span>
+          <span class="section-tag">02 / PRODUCT DEMO</span>
           <h2 class="section-title">我自己做的小产品</h2>
-          <p class="section-desc">工作之外做的一个情绪陪伴小工具，点开就能用。</p>
+          <p class="section-desc">工作之外动手做的一个情绪陪伴小工具，点开即可直接体验。</p>
         </div>
 
-        <a class="demo-tile" href="app/" target="_blank" rel="noopener" aria-label="打开体验 嚼两口">
-          <span class="demo-tile-icon">🍚</span>
-          <span class="demo-tile-main">
-            <b>嚼两口</b>
-            <i>随便嚼两口，随便聊聊</i>
-          </span>
-          <span class="demo-tile-go">打开体验 →</span>
+        <a class="demo-card" href="app/" target="_blank" rel="noopener" aria-label="打开体验 嚼两口">
+          <div class="demo-left">
+            <div class="demo-icon" aria-hidden="true">🍚</div>
+            <div class="demo-info">
+              <h3>嚼两口</h3>
+              <p>随便嚼两口，随便聊聊 · 轻量级 AI 情绪陪伴体验 Demo</p>
+            </div>
+          </div>
+          <span class="demo-go">打开体验 →</span>
         </a>
-        <p class="demo-tile-hint">手机打开体验最好 · 演示账号 13800000001 / Sx123456</p>
+        <p class="demo-hint">手机打开体验最好 · 演示账号 13800000001 / Sx123456</p>
       </div>
     </section>
 
-    <!-- Chapter 4: Interactive Resume / CV -->
-    <section class="section section-backdrop" id="resume-section">
+    <!-- Band 03: Resume & Advantages (White Background) -->
+    <section class="band band-white" id="resume-section">
       <div class="container">
         <div class="resume-header-bar">
           <div class="section-header">
-            <span class="section-index">04 / CURRICULUM VITAE</span>
-            <h2 class="section-title">个人简历概览</h2>
-            <p class="section-desc">
-              结构化呈现教育背景、核心能力与个人优势，支持一键打印或导出干净的 PDF 简历。
-            </p>
+            <span class="section-tag">03 / CURRICULUM VITAE</span>
+            <h2 class="section-title">个人简历与核心优势</h2>
+            <p class="section-desc">结构化概览教育背景、AI 产品能力与个人特点，支持一键打印或导出 PDF。</p>
           </div>
           <div class="no-print">
             <button type="button" class="btn-primary" id="btn-print-resume">打印 / 导出 PDF 简历</button>
@@ -276,81 +200,78 @@
         </div>
 
         <div class="resume-grid">
-          <!-- Panel 1: Education & Contact -->
           <div class="resume-panel">
             <div class="resume-panel-title">基本信息与学历</div>
             <div class="resume-item">
               <div class="meta-line">姓名 / 岗位</div>
               <h4>王毅 · AI 产品经理</h4>
-              <p>2 年企业级 AI 产品 0-1 落地经验，专注大模型在数据分析与智能客服风控场景的工程化落地。</p>
+              <p>2 年企业级 AI 产品 0–1 落地经验，专注大模型在数据分析与智能客服风控场景的工程化落地。</p>
             </div>
             <div class="resume-item">
               <div class="meta-line">学历 / 专业</div>
               <h4>本科 · 计算机科学与技术</h4>
-              <p>具备扎实的计算机专业基础，理解模型能力边界与常见提效方法，能够与算法、研发高效对齐。</p>
+              <p>具备扎实的计算机专业基础，熟悉大模型能力边界与常见提效方法，和算法/研发沟通顺畅。</p>
             </div>
             <div class="resume-item">
               <div class="meta-line">联系邮箱</div>
               <h4>3503707846@qq.com</h4>
-              <p>欢迎交流 AI 产品机会、企业级大模型落地与合作。</p>
+              <p>欢迎交流 AI 产品机会与企业级落地实践。</p>
             </div>
           </div>
 
-          <!-- Panel 2: Core Competencies -->
           <div class="resume-panel">
-            <div class="resume-panel-title">AI 产品能力矩阵</div>
+            <div class="resume-panel-title">核心能力矩阵</div>
             <div class="skill-bars">
               <div class="skill-row">
-                <div class="skill-row-top"><span>AI 产品 0-1 规划与原型设计</span><span>95%</span></div>
+                <div class="skill-row-top"><span>AI 产品 0–1 规划与原型设计</span><span>95%</span></div>
                 <div class="skill-track"><div class="skill-fill" style="width: 95%"></div></div>
               </div>
               <div class="skill-row">
-                <div class="skill-row-top"><span>对话式数据分析（ChatBI）与指标体系</span><span>93%</span></div>
+                <div class="skill-row-top"><span>对话式数据分析与指标口径</span><span>93%</span></div>
                 <div class="skill-track"><div class="skill-fill" style="width: 93%"></div></div>
               </div>
               <div class="skill-row">
-                <div class="skill-row-top"><span>大模型防幻觉与效果评测验收</span><span>92%</span></div>
+                <div class="skill-row-top"><span>大模型防幻觉与错题评测</span><span>92%</span></div>
                 <div class="skill-track"><div class="skill-fill" style="width: 92%"></div></div>
               </div>
               <div class="skill-row">
-                <div class="skill-row-top"><span>规则 + 预测模型 + LLM 混合策略</span><span>90%</span></div>
+                <div class="skill-row-top"><span>规则 + 预测 + LLM 混合策略</span><span>90%</span></div>
                 <div class="skill-track"><div class="skill-fill" style="width: 90%"></div></div>
               </div>
               <div class="skill-row">
-                <div class="skill-row-top"><span>企业内网安全部署与数据隐私脱敏</span><span>88%</span></div>
+                <div class="skill-row-top"><span>企业内网部署与隐私脱敏</span><span>88%</span></div>
                 <div class="skill-track"><div class="skill-fill" style="width: 88%"></div></div>
               </div>
             </div>
           </div>
 
-          <!-- Panel 3: Personal Advantages -->
           <div class="resume-panel">
             <div class="resume-panel-title">个人优势</div>
             <div class="resume-item">
-              <h4>AI 产品 0-1 落地经验</h4>
-              <p>2 年 AI 产品经验，主导过对话式数据分析、智能工单预警两款核心产品，熟悉从需求调研到上线推广的全流程。</p>
+              <h4>AI 产品 0–1 落地经验</h4>
+              <p>主导过对话式数据分析、智能工单预警两款核心产品，熟悉从需求调研到上线推广全流程。</p>
             </div>
             <div class="resume-item">
               <h4>懂技术、沟通成本低</h4>
-              <p>计算机专业出身，了解大模型的能力边界和常见提效方法，能和算法、研发团队顺畅对齐方案，快速排查并解决 AI 答不准的问题。</p>
+              <p>计算机专业出身，了解大模型能力边界，能快速和算法、研发对齐方案并排查答不准问题。</p>
             </div>
             <div class="resume-item">
               <h4>强业务落地与结果导向</h4>
-              <p>熟悉企业复杂业务场景和内网安全部署，擅长通过数据梳理和效果测试，把 AI 能力真正转化为降本增效的业务成果。</p>
+              <p>熟悉企业复杂业务场景与内网安全部署，擅长把 AI 能力转化为降本增效的真实成果。</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 5: Articles & Writing -->
-    <section class="section section-backdrop" id="articles-section">
+    <!-- Band 04: 20 Articles (Alabaster Background) -->
+    <section class="band band-alabaster" id="articles-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-index">05 / WRITING &amp; ESSAYS</span>
+          <span class="section-tag">04 / WRITING &amp; NOTES</span>
           <h2 class="section-title">深度文章与实践笔记（2025 — 2026）</h2>
           <p class="section-desc">
-            记录我这两年在电力行业 AI 落地、Agent / RAG 实践与行业观察中的真实思考和踩坑复盘。按时间线整理共 20 篇，点击任意卡片即可阅读全文。
+            按时间线记录这两年在电力行业 AI 落地、Agent / RAG 实践与行业观察中的真实复盘，共 20 篇，点击卡片阅读全文。
           </p>
         </div>
 
@@ -375,12 +296,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <span class="brand-name">WANG YI · AI PM</span>
-        <p>© 2026 王毅 (Wang Yi) · 3503707846@qq.com · Built with WebGL &amp; Vanilla JS</p>
+        <span class="brand-name">王毅 · AI 产品经理</span>
+        <p>© 2026 Wang Yi · 3503707846@qq.com · 南京</p>
       </div>
       <div class="footer-links">
         <a href="https://github.com/tianCaizhongdang/jianli" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="#card-section">3D 名片</a>
+        <a href="#projects-section">核心项目</a>
         <a href="#resume-section">个人简历</a>
         <a href="#articles-section">深度文章</a>
       </div>
@@ -400,7 +321,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="scene.js"></script>
   <script src="articles.js"></script>
   <script src="main.js"></script>
 </body>

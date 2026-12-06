@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" rx="24" fill="#F3EFE8"/>
+  <rect x="44" y="40" width="872" height="460" rx="18" fill="#FFFFFF" stroke="#E2DBD0" stroke-width="1.5"/>
+
+  <!-- Header bar -->
+  <rect x="44" y="40" width="872" height="46" rx="18" fill="#FAF8F4"/>
+  <rect x="44" y="70" width="872" height="16" fill="#FAF8F4"/>
+  <line x1="44" y1="86" x2="916" y2="86" stroke="#EAE4DA" stroke-width="1"/>
+  <circle cx="74" cy="63" r="5" fill="#D88C52"/>
+  <circle cx="92" cy="63" r="5" fill="#8BA692"/>
+  <circle cx="110" cy="63" r="5" fill="#D5CEC2"/>
+  <rect x="148" y="55" width="240" height="16" rx="8" fill="#ECE7DF"/>
+
+  <!-- Left: Risk Radar Visual -->
+  <rect x="72" y="112" width="356" height="360" rx="16" fill="#FAF8F4" stroke="#EAE4DA" stroke-width="1"/>
+  <circle cx="250" cy="276" r="120" stroke="#E4DDD2" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <circle cx="250" cy="276" r="84" stroke="#DDD4C6" stroke-width="1.2"/>
+  <circle cx="250" cy="276" r="46" fill="#F5E6D8" stroke="#D88C52" stroke-width="1.5"/>
+  <circle cx="250" cy="276" r="14" fill="#D88C52"/>
+  <!-- Radar sweep -->
+  <path d="M250 276 L334 192 A120 120 0 0 1 370 276 Z" fill="#D88C52" opacity="0.14"/>
+  <!-- Risk nodes -->
+  <circle cx="318" cy="212" r="8" fill="#C95F36"/>
+  <circle cx="318" cy="212" r="16" stroke="#C95F36" stroke-opacity="0.3" stroke-width="2"/>
+  <circle cx="190" cy="228" r="6" fill="#8BA692"/>
+  <circle cx="292" cy="340" r="6" fill="#1E2329"/>
+  <!-- Bottom badge -->
+  <rect x="116" y="418" width="268" height="34" rx="17" fill="#FFFFFF" stroke="#E4DDD2"/>
+  <text x="142" y="440" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1E2329">高危识别 92%  ·  投诉同比 -18%</text>
+
+  <!-- Right: 3-Layer Hybrid Pipeline -->
+  <!-- Layer 1: Rule Guardrail -->
+  <rect x="456" y="112" width="432" height="104" rx="14" fill="#FAF8F4" stroke="#EAE4DA" stroke-width="1"/>
+  <rect x="480" y="134" width="42" height="42" rx="10" fill="#F5E6D8"/>
+  <path d="M501 144L511 148.5V155.5C511 161.5 506.8 166.5 501 168C495.2 166.5 491 161.5 491 155.5V148.5L501 144Z" stroke="#C97335" stroke-width="2" fill="none"/>
+  <rect x="540" y="138" width="150" height="10" rx="5" fill="#1E2329" opacity="0.85"/>
+  <rect x="540" y="158" width="230" height="8" rx="4" fill="#9E968B"/>
+  <rect x="794" y="142" width="70" height="24" rx="12" fill="#F5E6D8"/>
+  <text x="811" y="158" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#C97335">规则兜底</text>
+
+  <!-- Connector -->
+  <line x1="672" y1="216" x2="672" y2="240" stroke="#D88C52" stroke-width="2"/>
+
+  <!-- Layer 2: Predictive Scoring -->
+  <rect x="456" y="240" width="432" height="104" rx="14" fill="#FAF8F4" stroke="#EAE4DA" stroke-width="1"/>
+  <rect x="480" y="262" width="42" height="42" rx="10" fill="#E8F0EA"/>
+  <path d="M491 290L497 282L503 286L511 274" stroke="#5A7D65" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="540" y="266" width="170" height="10" rx="5" fill="#1E2329" opacity="0.85"/>
+  <rect x="540" y="286" width="215" height="8" rx="4" fill="#9E968B"/>
+  <rect x="794" y="270" width="70" height="24" rx="12" fill="#E8F0EA"/>
+  <text x="811" y="286" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5A7D65">预测打分</text>
+
+  <!-- Connector -->
+  <line x1="672" y1="344" x2="672" y2="368" stroke="#8BA692" stroke-width="2"/>
+
+  <!-- Layer 3: LLM Understanding & Reply -->
+  <rect x="456" y="368" width="432" height="104" rx="14" fill="#1E2329"/>
+  <rect x="480" y="390" width="42" height="42" rx="10" fill="#2E3540"/>
+  <circle cx="501" cy="411" r="9" stroke="#D88C52" stroke-width="2"/>
+  <circle cx="501" cy="411" r="3" fill="#D88C52"/>
+  <rect x="540" y="394" width="180" height="10" rx="5" fill="#F7F5F0"/>
+  <rect x="540" y="414" width="220" height="8" rx="4" fill="#9AA2AE"/>
+  <rect x="786" y="398" width="78" height="24" rx="12" fill="#D88C52"/>
+  <text x="798" y="414" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">分类 93%+</text>
+</svg>
