@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 产品经理 · 个人主页与数字名片</title>
+  <meta name="description" content="AI 产品经理个人网站 — 聚焦大语言模型应用、Agentic Workflow 与多模态产品从 0 到 1 落地，包含 3D 盐湖水波纹、光环穿越、3D 翻转名片、工作经历、简历与深度文章。" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Live 3D Salt Flat Dusk & Light Ring WebGL Canvas -->
+  <canvas id="salar-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-nav" id="site-nav">
+    <a href="#hero-stage" class="nav-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">SALAR · AI PM</span>
+    </a>
+
+    <nav aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="#card-section">3D 名片</a></li>
+        <li><a href="#experience-section">工作经历</a></li>
+        <li><a href="#resume-section">个人简历</a></li>
+        <li><a href="#articles-section">深度文章</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="nav-cta" data-copy="hello@aipm.studio">联系我</button>
+  </header>
+
+  <main>
+    <!-- Chapter 1: Hero & Scroll-Driven Light Ring Flight-Through -->
+    <section class="hero-stage" id="hero-stage">
+      <div class="hero-sticky">
+        <div class="hero-content" id="hero-content">
+          <p class="hero-eyebrow">AI Product Manager · LLM &amp; Agentic Systems</p>
+          <h1 class="hero-title">在不确定性中，<br />构建安静而笃定的 AI 产品</h1>
+          <p class="hero-subtitle">
+            移动指针轻触黄昏盐湖水面，向下滚动逐点点亮光环并穿越其中，探索我的 3D 数字名片、核心履历与产品思考。
+          </p>
+          <div class="hero-actions">
+            <a href="#card-section" class="btn-primary">探索 3D 名片</a>
+            <a href="#resume-section" class="btn-secondary">查看完整简历</a>
+          </div>
+        </div>
+
+        <!-- Mid-scroll Light Ring Flight-Through Caption -->
+        <div class="ring-caption" id="ring-caption" aria-hidden="true">
+          <span class="ring-caption-label">THRESHOLD · 穿越光环</span>
+          <p class="ring-caption-text">从模型能力边界，抵达真实产品价值</p>
+        </div>
+
+        <div class="scroll-cue" id="scroll-cue">
+          <span>向下滚动 · 点亮光环</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: 3D Flipping Executive Card -->
+    <section class="section section-backdrop" id="card-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">01 / DIGITAL IDENTITY</span>
+          <h2 class="section-title">3D 翻转数字名片</h2>
+          <p class="section-desc">
+            点击名片翻转查看核心能力与联系方式，或切换下方三个视角，旋转浏览我在产品战略、AI 架构与增长落地维度的代表成果。
+          </p>
+        </div>
+
+        <div class="card-showcase-grid">
+          <div class="card-stage">
+            <div class="card-3d-wrapper" id="executive-card" role="button" tabindex="0" aria-label="点击翻转 3D 名片">
+              <!-- Card Front -->
+              <div class="card-face card-front">
+                <div class="card-sheen"></div>
+                <div class="card-top-row">
+                  <div class="card-chip" aria-hidden="true"></div>
+                  <span class="card-mode-tag" id="card-mode-tag">STRATEGY · 0→1</span>
+                </div>
+
+                <div class="card-identity">
+                  <div class="card-name">林深 · Lin Shen</div>
+                  <div class="card-role">高级 AI 产品经理 · Senior AI Product Manager</div>
+                </div>
+
+                <div class="card-bottom-row">
+                  <div class="card-metric-group">
+                    <div>
+                      <div class="card-metric-val" id="card-m1-val">1200W+</div>
+                      <div class="card-metric-lbl" id="card-m1-lbl">服务活跃用户</div>
+                    </div>
+                    <div>
+                      <div class="card-metric-val" id="card-m2-val">3 项</div>
+                      <div class="card-metric-lbl" id="card-m2-lbl">从 0 到 1 商业化</div>
+                    </div>
+                  </div>
+                  <span class="card-flip-hint">点击翻转 ↻</span>
+                </div>
+              </div>
+
+              <!-- Card Back -->
+              <div class="card-face card-back">
+                <div class="card-sheen"></div>
+                <div class="card-top-row">
+                  <span class="card-mode-tag">CAPABILITY MATRIX</span>
+                  <span class="card-flip-hint">返回正面 ↺</span>
+                </div>
+
+                <div class="card-back-grid">
+                  <div class="card-skill-item">
+                    <div class="card-skill-title">Agent 工作流架构</div>
+                    <div class="card-skill-sub">RAG · Tool Calling · Multi-Agent</div>
+                  </div>
+                  <div class="card-skill-item">
+                    <div class="card-skill-title">模型评测与飞轮</div>
+                    <div class="card-skill-sub">Golden Eval · LLM-as-a-Judge</div>
+                  </div>
+                  <div class="card-skill-item">
+                    <div class="card-skill-title">多模态交互设计</div>
+                    <div class="card-skill-sub">实时语音 · 视觉理解 · 流式体验</div>
+                  </div>
+                  <div class="card-skill-item">
+                    <div class="card-skill-title">商业化与 PLG 增长</div>
+                    <div class="card-skill-sub">定价分层 · 单位成本优化 · 留存</div>
+                  </div>
+                </div>
+
+                <div class="card-contact-row">
+                  <span>hello@aipm.studio</span>
+                  <span>Beijing / Remote</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3-Mode Spin Switcher -->
+            <div class="mode-switcher" role="tablist" aria-label="名片视角切换">
+              <button type="button" class="mode-btn active" data-mode="strategy" role="tab">产品战略</button>
+              <button type="button" class="mode-btn" data-mode="architecture" role="tab">AI 架构</button>
+              <button type="button" class="mode-btn" data-mode="growth" role="tab">增长落地</button>
+            </div>
+          </div>
+
+          <div class="card-narrative">
+            <h3 id="narrative-title">把前沿模型能力，翻译成用户一眼就能感受到的产品价值</h3>
+            <p id="narrative-desc">
+              深耕生成式 AI 与多模态交互，擅长在模型能力边界、推理成本与真实业务场景之间找到最优平衡点，主导过多款百万级 DAU 智能产品的从 0 到 1 落地。
+            </p>
+            <ul class="card-highlights">
+              <li>具备算法与工程对话能力，熟悉 Prompt Engineering、RAG、微调数据构建与自动化 Eval。</li>
+              <li>坚持以真实业务北极星指标驱动迭代，兼顾体验惊艳度与 Token 单位经济模型。</li>
+              <li>善于跨团队推进复杂项目落地，沉淀可复用的 AI 产品设计规范与交互范式。</li>
+            </ul>
+            <div class="card-actions-inline">
+              <button type="button" class="btn-primary" id="btn-flip-card">翻转查看背面</button>
+              <button type="button" class="btn-secondary" data-copy="hello@aipm.studio">复制联系邮箱</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Work Experience -->
+    <section class="section section-backdrop" id="experience-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">02 / EXPERIENCE</span>
+          <h2 class="section-title">工作经历</h2>
+          <p class="section-desc">
+            过去 6 年专注于智能产品与大模型应用落地，覆盖企业级 Agent 平台、多模态创作 Copilot 与智能检索推荐系统。
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="exp-card">
+            <div class="exp-meta">
+              <span class="exp-period">2024.03 — 至今</span>
+              <div class="exp-company">星澜智能 · Nebula AI</div>
+              <div class="exp-location">北京 · 企业级 Agent 平台</div>
+            </div>
+            <div class="exp-body">
+              <h3>高级 AI 产品经理（产品负责人）</h3>
+              <p class="exp-summary">
+                全面负责面向中大型企业的 Agentic Workflow 平台从 0 到 1 规划、评测体系搭建与商业化落地，带队 4 名产品经理与 25+ 算法及工程团队协同交付。
+              </p>
+              <ul class="exp-bullets">
+                <li><strong>工作流编排与人机协同重构：</strong>主导推出可视化多智能体编排画布与审批断点机制，将复杂研报与数据分析任务的端到端完成率从 61% 提升至 <strong>94.6%</strong>。</li>
+                <li><strong>自动化 Eval 流水线：</strong>建立包含 1,700+ 真实业务 Case 的三层黄金评测集，将模型版本迭代回归周期从 5 天压缩至 <strong>4 小时</strong>。</li>
+                <li><strong>商业化突破：</strong>设计按座席 + 智能体调用量分层的 SaaS 订阅方案，上线 12 个月内签约 40+ 标杆客户，实现 <strong>ARR 3,200 万+</strong>。</li>
+              </ul>
+              <div class="exp-tags">
+                <span class="tag">Multi-Agent</span>
+                <span class="tag">Enterprise RAG</span>
+                <span class="tag">Eval Pipeline</span>
+                <span class="tag">B2B SaaS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-meta">
+              <span class="exp-period">2022.01 — 2024.02</span>
+              <div class="exp-company">光年协作 · Lightyear</div>
+              <div class="exp-location">北京 / 上海 · 效率与创作套件</div>
+            </div>
+            <div class="exp-body">
+              <h3>AI 产品经理 · Copilot 核心负责人</h3>
+              <p class="exp-summary">
+                负责千万级用户文档与知识库产品的 AI Copilot 矩阵，主导写作辅助、长文档问答与多模态图表生成三大核心场景。
+              </p>
+              <ul class="exp-bullets">
+                <li><strong>上下文嵌入式交互：</strong>摒弃孤立侧边栏，将 AI 能力无缝嵌入划词、大纲与表格操作流，AI 功能周活跃渗透率提升 <strong>4.1 倍</strong>，DAU 峰值突破 <strong>180 万</strong>。</li>
+                <li><strong>延迟与成本优化：</strong>联合算法团队引入大小模型分级路由与流式预渲染，核心场景首字响应（TTFT）降低 <strong>42%</strong>，单次会话推理成本下降 <strong>58%</strong>。</li>
+                <li><strong>付费增长：</strong>上线 AI Pro 会员体系，通过场景化权益引导将免费用户付费转化率提升 <strong>3.4 倍</strong>。</li>
+              </ul>
+              <div class="exp-tags">
+                <span class="tag">AI Copilot</span>
+                <span class="tag">Model Routing</span>
+                <span class="tag">PLG Growth</span>
+                <span class="tag">Multimodal</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-meta">
+              <span class="exp-period">2020.07 — 2021.12</span>
+              <div class="exp-company">云汐科技 · Yunxi Tech</div>
+              <div class="exp-location">深圳 · 智能搜索与内容生态</div>
+            </div>
+            <div class="exp-body">
+              <h3>产品经理 · 搜索与推荐策略</h3>
+              <p class="exp-summary">
+                负责内容社区核心搜索引擎与个性化推荐策略优化，建立以语义检索和用户长期满意度为核心的评估指标体系。
+              </p>
+              <ul class="exp-bullets">
+                <li><strong>语义检索升级：</strong>推动向量召回与传统关键词检索融合，长尾 Query 零结果率下降 <strong>36%</strong>，搜索首屏点击满意率提升 <strong>11.4%</strong>。</li>
+                <li><strong>冷启动与内容生态：</strong>搭建新作者冷启动流量扶持机制，优质原创内容 7 日曝光达标率提升 <strong>28%</strong>。</li>
+              </ul>
+              <div class="exp-tags">
+                <span class="tag">Semantic Search</span>
+                <span class="tag">Recommendation</span>
+                <span class="tag">A/B Testing</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Interactive Resume / CV -->
+    <section class="section section-backdrop" id="resume-section">
+      <div class="container">
+        <div class="resume-header-bar">
+          <div class="section-header">
+            <span class="section-index">03 / CURRICULUM VITAE</span>
+            <h2 class="section-title">个人简历概览</h2>
+            <p class="section-desc">
+              结构化呈现教育背景、AI 产品核心能力矩阵与技术栈熟悉度，支持一键导出干净的 PDF 简历。
+            </p>
+          </div>
+          <div class="no-print">
+            <button type="button" class="btn-primary" id="btn-print-resume">打印 / 导出 PDF 简历</button>
+          </div>
+        </div>
+
+        <div class="resume-grid">
+          <!-- Panel 1: Education & Honors -->
+          <div class="resume-panel">
+            <div class="resume-panel-title">教育背景与荣誉</div>
+            <div class="resume-item">
+              <div class="meta-line">2018.09 — 2020.06 · 硕士</div>
+              <h4>清华大学 · 交互设计与智能系统</h4>
+              <p>研究方向为人机协同交互与自然语言界面设计，获国家奖学金及优秀毕业生称号。</p>
+            </div>
+            <div class="resume-item">
+              <div class="meta-line">2014.09 — 2018.06 · 本科</div>
+              <h4>浙江大学 · 计算机科学与技术</h4>
+              <p>扎实的数据结构、机器学习与软件工程基础，能够直接阅读前沿论文与编写原型脚本。</p>
+            </div>
+            <div class="resume-item">
+              <div class="meta-line">2025 · 行业认可</div>
+              <h4>年度最佳企业级 AI 产品奖</h4>
+              <p>主导的 Agentic Workflow 平台入选年度 AI 商业落地标杆案例 Top 10。</p>
+            </div>
+          </div>
+
+          <!-- Panel 2: Core Competencies -->
+          <div class="resume-panel">
+            <div class="resume-panel-title">AI 产品能力矩阵</div>
+            <div class="skill-bars">
+              <div class="skill-row">
+                <div class="skill-row-top"><span>LLM / Agent 产品架构与编排</span><span>95%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 95%"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-row-top"><span>评测体系（Eval）与数据飞轮</span><span>92%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 92%"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-row-top"><span>0→1 商业化与单位成本建模</span><span>90%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 90%"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-row-top"><span>多模态交互与原型快速验证</span><span>88%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 88%"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-row-top"><span>Python / SQL / API 原型开发</span><span>84%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 84%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Technical Fluency & Working Style -->
+          <div class="resume-panel">
+            <div class="resume-panel-title">技术理解与方法论</div>
+            <div class="resume-item">
+              <h4>模型与工程栈</h4>
+              <p>深入理解 Transformer 上下文窗口、Function Calling、RAG 分块与重排、Prompt Caching、Structured Outputs 及主流开源/闭源模型选型。</p>
+            </div>
+            <div class="resume-item">
+              <h4>产品工作法</h4>
+              <p>坚持“先做可运行原型，再写厚重文档”；习惯用 Python / Next.js 快速构建可交互 Demo 验证核心假设，大幅降低跨团队沟通损耗。</p>
+            </div>
+            <div class="resume-item">
+              <h4>语言与协作</h4>
+              <p>中文（母语）、英文（流利阅读论文与跨国团队协作）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Articles & Writing -->
+    <section class="section section-backdrop" id="articles-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">04 / WRITING &amp; ESSAYS</span>
+          <h2 class="section-title">深度文章与思考</h2>
+          <p class="section-desc">
+            记录我在大模型产品设计、Agent 编排、评测体系与商业化实践中的一线复盘。点击任意卡片展开全文阅读。
+          </p>
+        </div>
+
+        <div class="articles-grid">
+          <button type="button" class="article-card" data-article="agentic">
+            <div>
+              <div class="article-meta">
+                <span class="article-category">AI 产品架构</span>
+                <span>2026.02 · 6 min</span>
+              </div>
+              <h3 class="article-title">从 Prompt 到 Agentic Workflow：企业级 AI 产品的交互范式演进</h3>
+              <p class="article-excerpt">
+                为什么纯对话 UI 在生产环境频频碰壁？拆解意图路由、执行透明化与人机协同节点的三层交互设计。
+              </p>
+            </div>
+            <span class="article-read-more">阅读全文 →</span>
+          </button>
+
+          <button type="button" class="article-card" data-article="evals">
+            <div>
+              <div class="article-meta">
+                <span class="article-category">评测与数据飞轮</span>
+                <span>2025.11 · 5 min</span>
+              </div>
+              <h3 class="article-title">AI 产品的评测护城河：如何构建可量化的 Eval 体系</h3>
+              <p class="article-excerpt">
+                告别“肉眼抽查（Vibe Check）”，通过三层黄金评测集将离线准确率与线上业务北极星指标强绑定。
+              </p>
+            </div>
+            <span class="article-read-more">阅读全文 →</span>
+          </button>
+
+          <button type="button" class="article-card" data-article="multimodal">
+            <div>
+              <div class="article-meta">
+                <span class="article-category">多模态体验</span>
+                <span>2025.08 · 4 min</span>
+              </div>
+              <h3 class="article-title">多模态时代的产品直觉：延迟、成本与体验的三角博弈</h3>
+              <p class="article-excerpt">
+                探讨感知延迟优化与大小模型分级路由（Model Routing），如何在不牺牲质量的前提下把推理成本砍半。
+              </p>
+            </div>
+            <span class="article-read-more">阅读全文 →</span>
+          </button>
+
+          <button type="button" class="article-card" data-article="copilot">
+            <div>
+              <div class="article-meta">
+                <span class="article-category">0→1 复盘</span>
+                <span>2025.04 · 5 min</span>
+              </div>
+              <h3 class="article-title">0→1 落地 AI Copilot 的 5 个反直觉教训</h3>
+              <p class="article-excerpt">
+                从立项到百万级 DAU：为什么用户不需要空白输入框，以及如何靠“第十次依然省心”赢下长期留存。
+              </p>
+            </div>
+            <span class="article-read-more">阅读全文 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-name">SALAR · AI PM</span>
+        <p>© 2026 Lin Shen · Inspired by Salar Dusk Aesthetics · Built with WebGL &amp; Vanilla JS</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/tianCaizhongdang/jianli" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="#card-section">3D 名片</a>
+        <a href="#resume-section">个人简历</a>
+        <a href="#articles-section">深度文章</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-overlay" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="关闭文章">×</button>
+      <div class="modal-meta" id="modal-meta"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="scene.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
