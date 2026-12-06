@@ -330,15 +330,201 @@ img {
 }
 
 .stage-viewport {
-  padding: 18px;
-  background: var(--bg-cream);
+  padding: 28px;
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  min-height: 320px;
 }
 
-.stage-viewport img {
+.pixel-panel {
+  display: none;
+}
+
+.pixel-panel.active {
+  display: block;
+}
+
+/* Pixel Console / Terminal Components */
+.px-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.px-box {
+  background: var(--bg-dark-card);
+  border: 2px solid #f4f1e6;
+  padding: 20px;
+}
+
+.px-box-title {
+  font-family: var(--font-pixel);
+  font-size: 0.74rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+
+.px-kv-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.px-kv-list li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed rgba(244, 241, 230, 0.2);
+  padding-bottom: 6px;
+}
+
+.px-kv-list span:first-child {
+  color: var(--text-on-dark-muted);
+}
+
+.px-kv-list strong {
+  color: #ffffff;
+}
+
+.px-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.px-step {
+  background: var(--bg-dark);
+  border: 2px solid var(--teal);
+  padding: 12px;
+}
+
+.px-step-num {
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.px-step-txt {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Pixel ChatBI Terminal */
+.px-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.px-msg-user {
+  background: var(--teal);
+  color: #ffffff;
+  padding: 10px 14px;
+  border: 2px solid #ffffff;
+  font-weight: 700;
+}
+
+.px-msg-ai {
+  background: var(--bg-dark);
+  border: 2px solid var(--gold);
+  padding: 12px 14px;
+  color: #e2e8f0;
+  line-height: 1.65;
+}
+
+.px-msg-ai code {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--green);
+}
+
+.px-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 140px;
+  padding-top: 16px;
+  border-bottom: 2px solid #f4f1e6;
+}
+
+.px-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.px-bar {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: var(--border-w) solid var(--ink);
+  background: var(--teal);
+  border: 2px solid #ffffff;
+}
+
+.px-bar.highlight {
+  background: var(--gold);
+}
+
+.px-bar-lbl {
+  font-family: var(--font-pixel);
+  font-size: 0.66rem;
+  color: var(--text-on-dark-muted);
+}
+
+/* Pixel 3-Layer Risk Pipeline */
+.px-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.px-layer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-dark);
+  border: 2px solid #f4f1e6;
+  padding: 12px 14px;
+}
+
+.px-layer-badge {
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  padding: 4px 8px;
+  background: var(--coral);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.px-layer-badge.mid {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.px-layer-badge.llm {
+  background: var(--green);
+  color: var(--ink);
+}
+
+.px-layer-desc {
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  flex: 1;
+}
+
+@media (max-width: 780px) {
+  .px-grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .stage-footer-bar {

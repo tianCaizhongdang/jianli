@@ -66,7 +66,113 @@
           </div>
 
           <div class="stage-viewport">
-            <img id="stage-img" src="assets/hero-workspace.jpg" alt="AI 产品经理工作流与项目展示" />
+            <!-- Tab 1: AI PM Profile & Workflow -->
+            <div class="pixel-panel active" data-panel="workspace">
+              <div class="px-grid-2">
+                <div class="px-box">
+                  <div class="px-box-title">PLAYER STATUS · 角色档案</div>
+                  <ul class="px-kv-list">
+                    <li><span>NAME / 姓名</span><strong>王毅 (Wang Yi)</strong></li>
+                    <li><span>CLASS / 岗位</span><strong>AI 产品经理 · 2年经验</strong></li>
+                    <li><span>DEGREE / 学历</span><strong>计算机科学与技术 · 本科</strong></li>
+                    <li><span>COMPANY / 履历</span><strong>南京奥途信息技术有限公司</strong></li>
+                    <li><span>MAIN QUEST</span><strong>电力行业企业级 AI 0→1 落地</strong></li>
+                  </ul>
+                </div>
+                <div class="px-box">
+                  <div class="px-box-title">WORKFLOW · 我的 AI 落地四步法</div>
+                  <div class="px-steps">
+                    <div class="px-step">
+                      <div class="px-step-num">STEP 01</div>
+                      <div class="px-step-txt">一线访谈与场景切片</div>
+                    </div>
+                    <div class="px-step">
+                      <div class="px-step-num">STEP 02</div>
+                      <div class="px-step-txt">行业词典与口径约束</div>
+                    </div>
+                    <div class="px-step">
+                      <div class="px-step-num">STEP 03</div>
+                      <div class="px-step-txt">错题集回归与评测</div>
+                    </div>
+                    <div class="px-step">
+                      <div class="px-step-num">STEP 04</div>
+                      <div class="px-step-txt">内网脱敏与地市复用</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: ChatBI Live Pixel Terminal -->
+            <div class="pixel-panel" data-panel="chatbi">
+              <div class="px-grid-2">
+                <div class="px-box">
+                  <div class="px-box-title">CHATBI TERMINAL · 对话查数演示</div>
+                  <div class="px-chat-log">
+                    <div class="px-msg-user">&gt; 查一下本月重点片区售电量同比，并生成趋势图</div>
+                    <div class="px-msg-ai">
+                      <code>[已匹配行业词典 · 120+ 标准指标]</code><br />
+                      已完成口径校验，响应耗时 <strong>3.2s</strong>，查数准确率 <strong>91%+</strong>。<br />
+                      报表已自动生成，制作耗时从 <strong>半天 → 15 分钟</strong>。
+                    </div>
+                  </div>
+                </div>
+                <div class="px-box">
+                  <div class="px-box-title">ACCURACY GROWTH · 准确率迭代</div>
+                  <div class="px-bars">
+                    <div class="px-bar-col">
+                      <div class="px-bar" style="height: 65%"></div>
+                      <span class="px-bar-lbl">V1 65%</span>
+                    </div>
+                    <div class="px-bar-col">
+                      <div class="px-bar" style="height: 76%"></div>
+                      <span class="px-bar-lbl">V2 76%</span>
+                    </div>
+                    <div class="px-bar-col">
+                      <div class="px-bar" style="height: 85%"></div>
+                      <span class="px-bar-lbl">V3 85%</span>
+                    </div>
+                    <div class="px-bar-col">
+                      <div class="px-bar highlight" style="height: 92%"></div>
+                      <span class="px-bar-lbl">NOW 91%+</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: 95598 Risk Radar Pipeline -->
+            <div class="pixel-panel" data-panel="ticket">
+              <div class="px-grid-2">
+                <div class="px-box">
+                  <div class="px-box-title">HYBRID STRATEGY · 三层组合策略</div>
+                  <div class="px-layers">
+                    <div class="px-layer">
+                      <span class="px-layer-badge">L1 规则兜底</span>
+                      <span class="px-layer-desc">死守高危红线，100% 不漏报</span>
+                    </div>
+                    <div class="px-layer">
+                      <span class="px-layer-badge mid">L2 预测打分</span>
+                      <span class="px-layer-desc">融合停电/电费数据提前预警风险</span>
+                    </div>
+                    <div class="px-layer">
+                      <span class="px-layer-badge llm">L3 大模型</span>
+                      <span class="px-layer-desc">工单分类、情绪识别与回复草拟</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="px-box">
+                  <div class="px-box-title">PILOT RESULTS · 3 个网点试点成果</div>
+                  <ul class="px-kv-list">
+                    <li><span>工单自动分类准确率</span><strong>93%+</strong></li>
+                    <li><span>单笔工单处理时长</span><strong>缩短 35%</strong></li>
+                    <li><span>高危敏感工单识别率</span><strong>92%</strong></li>
+                    <li><span>高风险提前预警命中</span><strong>78%+</strong></li>
+                    <li><span>试点区域投诉量同比</span><strong>下降 18%</strong></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="stage-footer-bar">
@@ -140,8 +246,22 @@
 
         <!-- Project 1 -->
         <article class="dark-project-card">
-          <div class="project-media">
-            <img src="assets/project-chatbi.svg" alt="对话式 AI 数据分析与报表平台界面插图" />
+          <div class="px-box">
+            <div class="px-box-title">SYSTEM ARCHITECTURE · CHATBI</div>
+            <div class="px-layers">
+              <div class="px-layer">
+                <span class="px-layer-badge">输入层</span>
+                <span class="px-layer-desc">自然语言查数 · 连续追问 · 异动提问</span>
+              </div>
+              <div class="px-layer">
+                <span class="px-layer-badge mid">约束层</span>
+                <span class="px-layer-desc">120+ 核心业务指标词典 + 统一口径校验</span>
+              </div>
+              <div class="px-layer">
+                <span class="px-layer-badge llm">输出层</span>
+                <span class="px-layer-desc">自动画图表 · 一键出报表 · 响应 &lt; 5s</span>
+              </div>
+            </div>
           </div>
           <div class="project-content">
             <div class="project-meta">PROJECT 01 · 2024.10 — 2026.10</div>
@@ -177,8 +297,22 @@
 
         <!-- Project 2 -->
         <article class="dark-project-card reverse">
-          <div class="project-media">
-            <img src="assets/project-ticket.svg" alt="95598 工单智能分析与投诉预警系统架构插图" />
+          <div class="px-box">
+            <div class="px-box-title">RISK LOOP · 95598 智能预警闭环</div>
+            <div class="px-layers">
+              <div class="px-layer">
+                <span class="px-layer-badge">多源数据</span>
+                <span class="px-layer-desc">打通工单、停电、电费数据 + 隐私脱敏</span>
+              </div>
+              <div class="px-layer">
+                <span class="px-layer-badge mid">混合引擎</span>
+                <span class="px-layer-desc">固定规则红线 + 预测模型打分 + 大模型理解</span>
+              </div>
+              <div class="px-layer">
+                <span class="px-layer-badge llm">业务闭环</span>
+                <span class="px-layer-desc">提前预警 → 网点派单 → 反馈持续调优</span>
+              </div>
+            </div>
           </div>
           <div class="project-content">
             <div class="project-meta">PROJECT 02 · 2024.10 — 2026.10</div>

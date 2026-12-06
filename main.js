@@ -10,26 +10,20 @@
      1. Interactive Hero Showcase Tabs
      ======================================================================== */
   const stageTabs = document.querySelectorAll('.stage-tab');
-  const stageImg = document.getElementById('stage-img');
+  const stagePanels = document.querySelectorAll('.pixel-panel');
   const stagePill = document.getElementById('stage-pill');
   const stageDesc = document.getElementById('stage-desc');
 
   const stageData = {
     workspace: {
-      img: 'assets/hero-workspace.jpg',
-      alt: 'AI 产品经理工作流与项目展示',
       pill: '0–1 PRODUCT ARCHITECTURE',
       desc: '<strong>全流程 AI 产品落地：</strong>从一线业务调研、指标口径梳理、防幻觉评测到客户内网安全部署。'
     },
     chatbi: {
-      img: 'assets/project-chatbi.svg',
-      alt: '对话式 AI 数据分析与报表平台界面插图',
       pill: 'CHATBI · 91%+ ACCURACY',
       desc: '<strong>对话式 AI 查数平台：</strong>沉淀 120+ 核心业务指标，报表制作从半天缩短至 15 分钟，查数准确率 91%+。'
     },
     ticket: {
-      img: 'assets/project-ticket.svg',
-      alt: '95598 工单智能分析与投诉预警系统架构插图',
       pill: '95598 RISK RADAR · -18% COMPLAINTS',
       desc: '<strong>95598 智能工单预警：</strong>规则兜底 + 预测打分 + 大模型回复，自动分类准确率 93%+，试点投诉量下降 18%。'
     }
@@ -44,14 +38,9 @@
       stageTabs.forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
 
-      if (stageImg) {
-        stageImg.style.opacity = '0.35';
-        setTimeout(() => {
-          stageImg.src = item.img;
-          stageImg.alt = item.alt;
-          stageImg.style.opacity = '1';
-        }, 120);
-      }
+      stagePanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.dataset.panel === key);
+      });
       if (stagePill) stagePill.textContent = item.pill;
       if (stageDesc) stageDesc.innerHTML = item.desc;
     });
