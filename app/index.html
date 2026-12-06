@@ -26,8 +26,9 @@
   </div>
   <script src="js/data.js?v=20261203v59"></script>
   <script>
-    /* 部署在个人主页的 /jianli/app/ 下，后端在同机的 8902 端口（已开 CORS） */
-    window.SHIXIANG_API_BASE = window.SHIXIANG_API_BASE || 'http://8.136.151.149:8902/api';
+    /* 部署在个人主页（https），后端经同机 nginx 的 https 反代 /nx-api/ 转发到 8902
+       必须用 https，否则浏览器会以 Mixed Content 拦掉请求 */
+    window.SHIXIANG_API_BASE = window.SHIXIANG_API_BASE || 'https://8.136.151.149/nx-api';
   </script>
   <script src="js/api.js?v=20261203v59"></script>
   <script src="js/store.js?v=20261203v59"></script>
