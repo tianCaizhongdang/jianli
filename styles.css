@@ -658,6 +658,126 @@ img {
   line-height: 1.75;
 }
 
+/* ==========================================================================
+   数字说话条（参考 Lunix 版式：亮色横幅 + 超大数字 + 滚动计数）
+   ========================================================================== */
+
+.num-strip {
+  background: var(--gold);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-md);
+  padding: 40px 34px 34px;
+  margin-top: 8px;
+}
+
+.num-head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.num-eyebrow {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  opacity: 0.72;
+  display: block;
+}
+
+.num-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  line-height: 1.25;
+  margin: 8px 0 6px;
+}
+
+.num-sub {
+  font-size: 0.9rem;
+  color: #5b4410;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.num-cell {
+  background: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  padding: 22px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 5px 5px 0 rgba(26, 28, 44, 0.35);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+
+.num-cell:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 rgba(26, 28, 44, 0.35);
+}
+
+.num-big {
+  font-family: 'Bebas Neue', 'Noto Sans SC', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+  min-height: 1.05em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.num-count {
+  display: inline-block;
+}
+
+.num-cap {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #f4f1e6;
+  margin-top: 12px;
+}
+
+.num-desc {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #b8bfd6;
+  margin-top: 6px;
+}
+
+.num-desc b {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .num-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .num-strip {
+    padding: 28px 22px 24px;
+  }
+  .num-big {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .num-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .metrics-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

@@ -207,4 +207,38 @@
   if (printBtn) {
     printBtn.addEventListener('click', () => window.print());
   }
+
+  // 数字说话：进入视口时从 0 数到目标值
+  (function initCounters() {
+    const counters = document.querySelectorAll('.num-count');
+    if (!counters.length) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const render = (el, val) => {
+      const t = parseInt(el.dataset.target, 10) || 0;
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      el.textContent = prefix + val + suffix;
+    };
+    const run = (el) => {
+      const target = parseInt(el.dataset.target, 10) || 0;
+      if (reduce || target === 0) { render(el, target); return; }
+      const dur = 1200;
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        render(el, Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(tick);
+        else render(el, target);
+      };
+      requestAnimationFrame(tick);
+    };
+    if (!('IntersectionObserver' in window)) { counters.forEach(run); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { run(entry.target); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.35 });
+    counters.forEach((el) => io.observe(el));
+  })();
 })();

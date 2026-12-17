@@ -8,9 +8,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261218" />
 </head>
 <body>
   <!-- Sticky Top Navigation -->
@@ -212,22 +212,33 @@
           </div>
         </div>
 
-        <div class="metrics-strip">
-          <div class="metric-card">
-            <div class="metric-val">91%+</div>
-            <div class="metric-lbl">BI 查数准确率（初期 ~65%）</div>
+        <div class="num-strip" id="numStrip">
+          <div class="num-head">
+            <span class="num-eyebrow">RESULTS IN NUMBERS</span>
+            <h2 class="num-title">数字说话</h2>
+            <p class="num-sub">过去两年，带进业务里的可验证结果。每个数字都标注了「从哪来、变成什么」。</p>
           </div>
-          <div class="metric-card">
-            <div class="metric-val">15 min</div>
-            <div class="metric-lbl">报表制作时长（原需半天）</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-val">93%+</div>
-            <div class="metric-lbl">诉求自动分类准确率</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-val">-18%</div>
-            <div class="metric-lbl">试点营业厅投诉量同比下降</div>
+          <div class="num-grid">
+            <div class="num-cell">
+              <div class="num-big"><span class="num-count" data-target="91" data-prefix="" data-suffix="%">0%</span></div>
+              <div class="num-cap">BI 查数准确率</div>
+              <div class="num-desc">初期约 65%，逐轮补齐指标知识库与错题集后提到 <b>91%</b></div>
+            </div>
+            <div class="num-cell">
+              <div class="num-big"><span class="num-count" data-target="15" data-suffix=" 分钟">0 分钟</span></div>
+              <div class="num-cap">常规报表制作时长</div>
+              <div class="num-desc">原来人工导表汇总要 <b>半天</b>，现在一句话生成</div>
+            </div>
+            <div class="num-cell">
+              <div class="num-big"><span class="num-count" data-target="93" data-suffix="%">0%</span></div>
+              <div class="num-cap">诉求自动分类准确率</div>
+              <div class="num-desc">覆盖六大场景、<b>200 余条</b>政策条款的客服知识库</div>
+            </div>
+            <div class="num-cell">
+              <div class="num-big"><span class="num-count" data-target="18" data-prefix="−" data-suffix="%">0%</span></div>
+              <div class="num-cap">试点营业厅投诉量</div>
+              <div class="num-desc">同比 <b>下降约 18%</b>，高风险诉求提前预警后介入</div>
+            </div>
           </div>
         </div>
       </div>
@@ -644,6 +655,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="articles.js"></script>
-  <script src="main.js"></script>
+  <script src="main.js?v=20261218"></script>
 </body>
 </html>
