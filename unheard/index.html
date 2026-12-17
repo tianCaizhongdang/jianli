@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#f6f5f3">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>UNHEARD · 你的唱片百科 · 演示</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== 手机外壳 ===== -->
+<div class="device" id="device">
+  <div class="app" id="appRoot">
+  <main id="app" class="appmain">
+
+    <!-- ---------- 1. 首页 社区 ---------- -->
+    <section class="page page-feed" data-page="feed">
+      <header class="nav">
+        <div class="brand-sm"><span class="logo-dot"></span>UNHEARD</div>
+        <div class="nav-actions">
+          <button class="icon-btn" data-goto="map" aria-label="唱片地图">地图</button>
+          <button class="icon-btn" data-act="open-search" aria-label="搜索">搜索</button>
+        </div>
+      </header>
+
+      <div class="home-hero">
+        <div class="hero-vinyl"></div>
+        <h1>分享唱片故事<br><em>发现共振声纹</em></h1>
+        <button class="scan-cta" data-goto="scan">
+          <span class="cam">◎</span> 拍封面 · 识唱片
+        </button>
+      </div>
+
+      <div class="chips" id="feedChips">
+        <button class="chip is-on" data-feedtab="推荐">推荐</button>
+        <button class="chip" data-feedtab="关注">关注</button>
+        <button class="chip" data-feedtab="附近">附近</button>
+        <button class="chip" data-feedtab="新片速递">新片速递</button>
+      </div>
+
+      <div class="feed" id="feedList"></div>
+    </section>
+
+    <!-- ---------- 2. 拍照识别 ---------- -->
+    <section class="page page-scan" data-page="scan">
+      <header class="nav nav-dark">
+        <button class="icon-btn ghost" data-back aria-label="返回">‹</button>
+        <div class="nav-title">扫描唱片</div>
+        <button class="icon-btn ghost" data-act="toggle-flash" aria-label="闪光灯">⚡</button>
+      </header>
+
+      <div class="camera" id="camera">
+        <div class="cam-blur"></div>
+        <div class="frame" id="scanFrame">
+          <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+          <div class="scanline"></div>
+        </div>
+        <p class="scan-hint" id="scanHint">将取景框对准唱片封面，或扫条形码</p>
+        <div class="scan-tip">轻点取景框 = 模拟对焦识别</div>
+
+        <div class="cam-controls">
+          <button class="round ghost" data-act="barcode" aria-label="扫条形码">
+            <span class="bars"></span>
+          </button>
+          <button class="shutter" id="shutter" aria-label="拍照识别"></button>
+          <button class="round ghost" data-act="album-input" aria-label="从相册选择">
+            <span class="thumbs"></span>
+          </button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+
+      <div class="scan-sheet" id="scanSheet" inert>
+        <div class="sheet-handle"></div>
+        <div class="recognizing" id="recognizing">
+          <div class="mini-vinyl spin"></div>
+          <div class="rec-text">正在识别…<small>比对 12,480 张封面声纹</small></div>
+        </div>
+        <div class="rec-result" id="recResult"></div>
+      </div>
+    </section>
+
+    <!-- ---------- 3. 唱片详情 ---------- -->
+    <section class="page page-detail" data-page="detail">
+      <header class="nav nav-float">
+        <button class="icon-btn ghost" data-back aria-label="返回">‹</button>
+        <button class="icon-btn ghost" data-act="share" aria-label="分享">↗</button>
+      </header>
+      <div class="detail-scroll" id="detailScroll"></div>
+    </section>
+
+    <!-- ---------- 4. 唱片地图 ---------- -->
+    <section class="page page-map" data-page="map">
+      <header class="nav nav-solid-dark">
+        <button class="icon-btn ghost" data-back aria-label="返回">‹</button>
+        <div class="nav-title">UNHEARD 唱片地图</div>
+        <button class="icon-btn ghost" data-act="locate" aria-label="定位">◎</button>
+      </header>
+      <div class="map-wrap" id="mapWrap">
+        <div class="map-stage" id="mapStage">
+          <img class="map-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 900'><rect width='800' height='900' fill='%23eef0f2'/><path d='M120 300 L250 250 L300 300 L420 250 L470 280 L560 250 L640 300 L690 400 L650 470 L690 540 L620 600 L560 660 L500 720 L420 760 L330 740 L280 690 L210 660 L170 590 L120 540 L150 460 L110 400 Z' fill='%23e2e5e9' stroke='%23d0413a' stroke-width='2.5'/><path d='M180 380 L260 340 L330 370 L400 330 L470 360 L540 330 L600 380' fill='none' stroke='%23d6d9de' stroke-width='2'/><path d='M170 470 L270 440 L380 470 L480 430 L580 460 L640 440' fill='none' stroke='%23d6d9de' stroke-width='2'/><path d='M200 560 L300 530 L400 560 L500 520 L590 550' fill='none' stroke='%23d6d9de' stroke-width='2'/><path d='M250 650 L350 620 L450 650 L540 610' fill='none' stroke='%23d6d9de' stroke-width='2'/></svg>" alt="">
+          <div class="map-pins" id="mapPins"></div>
+        </div>
+        <div class="map-filters" id="mapFilters">
+          <button class="mf is-on" data-filter="all">全部</button>
+          <button class="mf" data-filter="store">唱片店</button>
+          <button class="mf" data-filter="cafe">黑胶咖啡</button>
+          <button class="mf" data-filter="event">限时活动</button>
+        </div>
+        <div class="map-card" id="mapCard"></div>
+      </div>
+    </section>
+
+    <!-- ---------- 5. 唱片箱 ---------- -->
+    <section class="page page-shelf" data-page="shelf">
+      <header class="nav">
+        <div class="nav-title left">我的唱片箱</div>
+        <div class="nav-actions">
+          <button class="icon-btn" data-goto="scan">＋ 添加</button>
+        </div>
+      </header>
+      <div class="shelf-stats" id="shelfStats"></div>
+      <div class="chips" id="shelfChips">
+        <button class="chip is-on" data-shelftab="all">全部</button>
+        <button class="chip" data-shelftab="wish">想要</button>
+        <button class="chip" data-shelftab="own">已有</button>
+      </div>
+      <div class="shelf-grid" id="shelfGrid"></div>
+    </section>
+
+    <!-- ---------- 6. 我的 ---------- -->
+    <section class="page page-me" data-page="me">
+      <header class="nav"><div class="nav-title left">我的</div></header>
+      <div class="me-head">
+        <div class="avatar">唱</div>
+        <div class="me-info">
+          <h2>唱片</h2>
+          <p class="me-bio">在声音里找同类 · 上海</p>
+          <div class="me-nums">
+            <span><b id="meRecords">0</b>唱片</span>
+            <span><b>128</b>关注</span>
+            <span><b>342</b>粉丝</span>
+          </div>
+        </div>
+      </div>
+      <div class="me-menu">
+        <button class="menu-row" data-goto="shelf"><span>我的唱片箱</span><i>›</i></button>
+        <button class="menu-row" data-goto="map"><span>收藏的唱片店</span><i>›</i></button>
+        <button class="menu-row" data-act="share"><span>把我的声纹分享给朋友</span><i>›</i></button>
+        <button class="menu-row" data-act="reset"><span>重置演示数据</span><i>›</i></button>
+      </div>
+      <p class="demo-note">前端交互原型 · 数据存在本机浏览器，未接后端</p>
+    </section>
+
+    <!-- ---------- 全局：搜索面板 ---------- -->
+    <div class="overlay" id="searchOverlay">
+      <div class="search-top">
+        <div class="search-bar">
+          <span>⌕</span>
+          <input id="searchInput" placeholder="搜唱片 / 艺人 / 厂牌" autocomplete="off">
+          <button class="link-btn" data-act="close-search">取消</button>
+        </div>
+      </div>
+      <div class="search-body" id="searchBody"></div>
+    </div>
+
+    <!-- ---------- 全局：toast ---------- -->
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <!-- ---------- 底部导航 ---------- -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab is-on" data-tab="feed"><i class="ti ti-feed"></i><span>社区</span></button>
+    <button class="tab" data-tab="map"><i class="ti ti-map"></i><span>地图</span></button>
+    <button class="tab tab-mid" data-tab="scan"><i class="ti ti-scan"></i><span>识别</span></button>
+    <button class="tab" data-tab="shelf"><i class="ti ti-shelf"></i><span>唱片箱</span></button>
+    <button class="tab" data-tab="me"><i class="ti ti-me"></i><span>我的</span></button>
+  </nav>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

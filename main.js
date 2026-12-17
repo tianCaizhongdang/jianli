@@ -20,12 +20,12 @@
       desc: '<strong>全流程 AI 产品落地：</strong>从一线业务调研、指标口径梳理、防幻觉评测到客户内网安全部署。'
     },
     chatbi: {
-      pill: 'CHATBI · 91%+ ACCURACY',
-      desc: '<strong>对话式 AI 查数平台：</strong>沉淀 120+ 核心业务指标，报表制作从半天缩短至 15 分钟，查数准确率 91%+。'
+      pill: 'BI AI 化升级 · 91% ACCURACY',
+      desc: '<strong>BI 报表平台 AI 化升级：</strong>RAG 指标知识库 + Agent 流程，查数准确率 65% → 91%，报表制作从半天缩短至 15 分钟。'
     },
     ticket: {
-      pill: '95598 RISK RADAR · -18% COMPLAINTS',
-      desc: '<strong>95598 智能工单预警：</strong>规则兜底 + 预测打分 + 大模型回复，自动分类准确率 93%+，试点投诉量下降 18%。'
+      pill: '投诉预警 · -18% COMPLAINTS',
+      desc: '<strong>智能客服投诉预警：</strong>规则 + 大模型分层预警与 Agent 派单，分类准确率 93%，高风险识别率 92%，试点投诉量下降 18%。'
     }
   };
 
