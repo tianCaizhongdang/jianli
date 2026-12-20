@@ -188,7 +188,7 @@
         '<div class="menu-label">我的东西</div>' + g1 +
         '<div class="menu-label">关于</div>' + g3 +
         '<div class="menu-label">开发与演示</div>' + g4 +
-        '<div class="me-foot">' + e(DATA.APP_NAME) + ' · V2.0<br>数据已保存到服务器，本机同时保留离线缓存</div>' +
+        '<div class="me-foot">' + e(DATA.APP_NAME) + ' · V2.0<br>演示数据仅保存在本机浏览器</div>' +
       '</div></div>';
 
     return { html: html, tab: 'me', dark: true };
@@ -255,7 +255,7 @@
       sub: e(DATA.APP_NAME) + ' · V2.0 · 演示版',
       body: '<div class="tiny" style="line-height:1.8">一个陪你把饭吃明白的小工具：拍一张照片，有人陪你看看吃了什么、聊聊今天过得怎么样。体重和结构只是参考，不是打分。' +
         '</div><div class="hr"></div>' +
-        '<div class="tiny" style="line-height:1.8">你的账号、身体档案与饮食记录会保存到服务器以便跨设备同步；食物识别由火山方舟豆包视觉模型完成，图片仅用于当次识别。' +
+        '<div class="tiny" style="line-height:1.8">本页面为纯前端作品演示，账号、身体档案与饮食记录只保存在本机浏览器，不会上传服务器；食物识别使用内置演示数据。' +
         'AI 识别结果与饮食建议仅供参考，不构成医疗、营养或诊断建议。</div>' +
         '<div class="btn-row" style="margin-top:16px"><button class="btn ghost" data-act="closeLayer">关闭</button>' +
         '<button class="btn primary" data-act="me.go" data-v="safety">安全合规</button></div>'

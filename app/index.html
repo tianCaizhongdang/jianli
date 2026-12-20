@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0f2d37" />
 <title>嚼两口 - 随便嚼两口，随便聊聊</title>
 <meta name="description" content="王毅的产品 Demo：一个陪你把饭吃明白的小工具，拍照记一顿，还能唠两句。" />
-<link rel="stylesheet" href="css/app.css?v=20261203v59" />
-<link rel="stylesheet" href="css/skin-warm.css?v=20261203v59" />
+<link rel="stylesheet" href="css/app.css?v=20261221a" />
+<link rel="stylesheet" href="css/skin-warm.css?v=20261221a" />
 </head>
 <body>
   <div class="stage">
@@ -21,27 +21,25 @@
     </div>
     <div class="stage-caption">
       <span class="dot"></span> 嚼两口 · V2.0
-      <span class="sep">/</span> 数据已同步至服务器
+      <span class="sep">/</span> 本机演示数据，不上传服务器
     </div>
   </div>
-  <script src="js/data.js?v=20261203v59"></script>
+  <script src="js/data.js?v=20261221a"></script>
   <script>
-    /* 后端地址：https 站点不能调 http 接口（浏览器会拦 Mixed Content）
-       - 配了 https 就用 https://sx.your.com/nx-api（等正式证书）
-       - 没配时先用 http://8.136.151.149:8902/api，游客模式照常可用，登录/同步会提示网络不可用 */
-    window.SHIXIANG_API_BASE = window.SHIXIANG_API_BASE ||
-      (/^https:/.test(location.protocol) ? 'https://8.136.151.149/nx-api' : 'http://8.136.151.149:8902/api');
+    /* 个人主页上的作品演示：纯本地运行，不依赖后端，
+       账号登录、记录与同步都用本机数据模拟，避免线上后端不可用时登录失败 */
+    window.SHIXIANG_API_BASE = '__DEMO__';
   </script>
-  <script src="js/api.js?v=20261203v59"></script>
-  <script src="js/store.js?v=20261203v59"></script>
-  <script src="js/companion.js?v=20261203v59"></script>
-  <script src="js/stickers.js?v=20261203v59"></script>
-  <script src="js/ui.js?v=20261203v59"></script>
-  <script src="js/screens-auth.js?v=20261206nx1"></script>
-  <script src="js/screens-home.js?v=20261203v59"></script>
-  <script src="js/screens-ai.js?v=20261203v59"></script>
-  <script src="js/screens-team.js?v=20261203v59"></script>
-  <script src="js/screens-me.js?v=20261203v59"></script>
-  <script src="js/app.js?v=20261203v59"></script>
+  <script src="js/api.js?v=20261221a"></script>
+  <script src="js/store.js?v=20261221a"></script>
+  <script src="js/companion.js?v=20261221a"></script>
+  <script src="js/stickers.js?v=20261221a"></script>
+  <script src="js/ui.js?v=20261221a"></script>
+  <script src="js/screens-auth.js?v=20261221a"></script>
+  <script src="js/screens-home.js?v=20261221a"></script>
+  <script src="js/screens-ai.js?v=20261221a"></script>
+  <script src="js/screens-team.js?v=20261221a"></script>
+  <script src="js/screens-me.js?v=20261221a"></script>
+  <script src="js/app.js?v=20261221a"></script>
 </body>
 </html>

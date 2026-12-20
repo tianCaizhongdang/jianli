@@ -66,7 +66,7 @@ window.App = (function () {
         '</div>' +
         '<button class="btn primary block" data-act="app.agree">同意并继续</button>' +
         '<button class="btn ghost block" style="margin-top:10px" data-act="app.reject">暂不同意</button>' +
-        '<div class="demo-note">登录后你的档案与记录会保存到服务器，用于跨设备同步；本机同时保留离线缓存。食物照片仅用于当次识别，不对外公开。</div>' +
+        '<div class="demo-note">本页面为纯前端作品演示：账号、档案与记录只保存在本机浏览器，不会上传服务器；食物识别使用内置演示数据。</div>' +
       '</div>';
     UI.modal({ body: body, sticky: true, className: 'privacy-modal' });
   }

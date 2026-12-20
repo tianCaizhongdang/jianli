@@ -107,9 +107,9 @@
               '<div class="demo-note">' +
                 '<b>演示说明</b><br>' +
                 (isLogin
-                  ? '用注册时设置的账号和密码登录（演示账号：13800000001，密码 Sx123456）。'
+                  ? '点下方按钮可直接用演示账号 13800000001 进入，数据只保存在本机浏览器。'
                   : '注册需要账号、密码和验证码；验证码填完后点下方按钮即可。') +
-                '<div style="margin-top:8px"><button class="btn xs soft" data-act="auth.fill">一键填入演示账号</button></div>' +
+                '<div style="margin-top:8px"><button class="btn xs soft" data-act="auth.fill">一键进入演示账号</button></div>' +
                 '<div style="margin-top:8px"><button class="btn xs ghost" data-act="app.guest">先逛逛，不登录（游客模式）</button></div>' +
               '</div>' +
             '</div>' +
@@ -179,12 +179,30 @@
     UI.refresh();
   });
   UI.action('auth.fill', function () {
+    // 演示账号一键直接进入：跳过表单校验与本机建档，直接看到完整首页
+    const S = Store.state;
+    login.mode = 'login';
     login.phone = '13800000001';
     login.password = 'Sx123456';
     login.agreed = true;
     login.err = '';
-    if (login.mode === 'register') login.code = '100003';
-    UI.refresh();
+    login.errField = '';
+    S.loggedIn = true;
+    S.guest = false;
+    S.privacyAgreed = true;
+    S.user.phone = '13800000001';
+    if (!S.profile) {
+      S.profile = Store.ensureProfileDefaults({
+        gender: 'female', birth: '1995-06-12', height: 165, weight: 60,
+        targetWeight: 55, speed: 0.5, activity: 1.3
+      });
+      S.budget = Store.calcBudget(S.profile);
+      Store.seedForProfile();
+    }
+    Store.save();
+    UI.closeLayer();
+    UI.toast('已进入演示账号');
+    UI.go('home', {}, { root: true });
   });
   UI.action('auth.sendCode', function () {
     // 先同步输入框的值（UI.refresh 会重绘表单，不能依赖旧草稿）
@@ -239,7 +257,7 @@
     if (elCode && elCode.value) login.code = elCode.value.trim();
   }
 
-  UI.action('auth.login', function () {
+  function submitLogin() {
     syncInputs();
     const isLogin = login.mode !== 'register';
 
@@ -292,7 +310,8 @@
       UI.toast('注册成功');
       onAuthSuccess(login.phone);
     });
-  });
+  }
+  UI.action('auth.login', function () { submitLogin(); });
   UI.action('auth.oauth', function (v) {
     if (!login.agreed) {
       login.agreed = true;
