@@ -4,669 +4,3145 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>王毅 · AI 产品经理个人主页</title>
-  <meta name="description" content="王毅（AI 产品经理）个人网站 — 2 年企业级 AI 产品落地经验，完整经历传统 BI 报表搭建、BI 报表 AI 化升级与智能客服投诉预警系统建设。" />
+  <meta name="description" content="王毅，计算机科学与技术本科，近 2 年企业级 AI 产品经验。完整经历传统 BI 搭建到 BI AI 化落地，熟悉 RAG 知识库、Agent 流程设计与 Prompt 调优。" />
 
+  <!-- Google Fonts: Inter + Instrument Serif + Noto Serif SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261218" />
+  <style>
+    :root {
+      --orange: #ef4d23;
+      --orange-hover: #d8411b;
+      --orange-soft: rgba(239, 77, 35, 0.10);
+      --dark: #0b0f1a;
+      --dark-hover: #1a2234;
+      --page-bg: #ededed;
+      --hero-bg: #d9d9d9;
+      --tray-bg: #f5f2ee;
+      --card-bg: #ffffff;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #737373;
+      --border: #e5e5e5;
+      --border-soft: rgba(17, 24, 39, 0.08);
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --radius-frame: 24px;
+      --radius-tray: 24px;
+      --radius-card: 18px;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 12px 32px rgba(11, 15, 26, 0.08);
+      --shadow-lg: 0 20px 50px rgba(11, 15, 26, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, 'Songti SC', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    /* Outer Frame Wrapper */
+    .page-frame {
+      min-height: 100vh;
+      width: 100%;
+      background-color: var(--page-bg);
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .page-frame {
+        padding: 16px;
+      }
+    }
+
+    /* Sticky Floating Pill Navbar */
+    .nav-shell {
+      position: fixed;
+      top: 24px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+      pointer-events: none;
+      transition: top 0.25s ease;
+    }
+
+    .nav-shell.scrolled {
+      top: 14px;
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 880px;
+      padding: 8px 8px 8px 12px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-shell.scrolled .nav-pill {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-main);
+      padding-right: 4px;
+      white-space: nowrap;
+    }
+
+    .brand svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+      .brand {
+        font-size: 15px;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      margin: 0 auto;
+      font-size: 14px;
+      color: #404040;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 2px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-link.active {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .nav-link .dot {
+      display: none;
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--orange);
+    }
+
+    .nav-link.active .dot {
+      display: block;
+    }
+
+    .nav-link-accent {
+      color: var(--orange);
+    }
+
+    .nav-link-accent:hover {
+      color: var(--orange-hover);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      color: #404040;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f5f5f5;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .icon-btn {
+        display: inline-flex;
+      }
+    }
+
+    .btn-orange-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #ffffff;
+      border-radius: 9999px;
+      padding: 6px 6px 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-orange-pill:hover {
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-orange-pill .label-desktop {
+      display: none;
+    }
+
+    .btn-orange-pill .label-mobile {
+      display: inline;
+    }
+
+    @media (min-width: 640px) {
+      .btn-orange-pill {
+        font-size: 13.5px;
+        padding: 7px 7px 7px 16px;
+      }
+      .btn-orange-pill .label-desktop {
+        display: inline;
+      }
+      .btn-orange-pill .label-mobile {
+        display: none;
+      }
+    }
+
+    .btn-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      color: var(--text-main);
+    }
+
+    .menu-toggle:hover {
+      background: #f5f5f5;
+    }
+
+    @media (min-width: 860px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 10px;
+      z-index: 65;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mobile-menu a, .mobile-menu button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    .mobile-menu a:hover, .mobile-menu button:hover {
+      background: #f5f5f5;
+    }
+
+    /* Hero Container */
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(1000px 600px at 18% 20%, rgba(255, 232, 224, 0.92), transparent 65%),
+        radial-gradient(900px 560px at 84% 25%, rgba(226, 232, 240, 0.95), transparent 65%),
+        radial-gradient(900px 500px at 50% 95%, rgba(245, 238, 228, 0.9), transparent 65%),
+        var(--hero-bg);
+      border-radius: 18px;
+      padding-top: 84px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-frame {
+        border-radius: 24px;
+        padding-top: 94px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-frame {
+        height: calc(100vh - 32px);
+        min-height: 780px;
+        max-height: 980px;
+      }
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(247, 245, 243, 0.62) 0%,
+        rgba(247, 245, 243, 0.42) 48%,
+        rgba(245, 242, 238, 0.52) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      padding: 20px 14px 28px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .hero-inner {
+        padding: 34px 20px 36px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-inner {
+        padding: 40px 24px 0;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-badge .sparkle {
+      color: var(--orange);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .hero-title {
+      margin: 20px 0 0;
+      max-width: 900px;
+      font-size: clamp(32px, 6.2vw, 68px);
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--dark);
+    }
+
+    .hero-title .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      padding-right: 0.08em;
+      color: #16181d;
+    }
+
+    .hero-sub {
+      margin: 16px auto 0;
+      max-width: 680px;
+      font-size: clamp(13.5px, 2.2vw, 16px);
+      color: #374151;
+      padding: 0 8px;
+      line-height: 1.65;
+    }
+
+        .hide-xs {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .hide-xs {
+        display: inline;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-actions {
+        margin-top: 28px;
+        gap: 12px;
+      }
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: 9999px;
+      padding: 8px 8px 8px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(11, 15, 26, 0.16);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-dark:hover {
+      background: var(--dark-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-dark .arrow-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--dark);
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      border-radius: 9999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+
+    .btn-light:hover {
+      background: #ffffff;
+      border-color: rgba(17, 24, 39, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Dashboard Preview Tray */
+    .tray-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 34px auto 0;
+      text-align: left;
+    }
+
+    @media (min-width: 1024px) {
+      .tray-wrap {
+        margin-top: auto;
+        transform: translateY(18px);
+      }
+    }
+
+    .dashboard-tray {
+      background: var(--tray-bg);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(11, 15, 26, 0.10);
+    }
+
+    @media (min-width: 640px) {
+      .dashboard-tray {
+        padding: 22px;
+        border-radius: 28px;
+      }
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .dash-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .dash-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .dash-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(17, 24, 39, 0.05);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 286px;
+    }
+
+    .dash-card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .dash-card-title {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .dash-card-period {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .metric-big {
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border-radius: 9999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .delta-pill.positive {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .delta-pill.orange {
+      background: var(--orange-soft);
+      color: var(--orange);
+    }
+
+    .delta-pill.neutral {
+      background: #f4f4f5;
+      color: #52525b;
+    }
+
+    .metric-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Gauge SVG */
+    .gauge-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 6px 0 8px;
+    }
+
+    .gauge-label-top {
+      font-size: 11.5px;
+      color: #525252;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      display: block;
+    }
+
+    .gauge-ends {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 196px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: -6px;
+    }
+
+    /* Segmented Toggle */
+    .segmented {
+      display: flex;
+      background: #f3f3f4;
+      border-radius: 9999px;
+      padding: 3px;
+      gap: 2px;
+      margin-top: 10px;
+    }
+
+    .segmented button {
+      flex: 1;
+      border-radius: 9999px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #52525b;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      background: #ffffff;
+      color: var(--dark);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Card 2 Form */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 11.5px;
+      color: #404040;
+      font-weight: 500;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .select-wrap select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 8px 30px 8px 11px;
+      font-size: 12.5px;
+      color: var(--dark);
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .select-wrap select:hover {
+      border-color: #d4d4d8;
+    }
+
+    .select-wrap .chevron {
+      position: absolute;
+      right: 10px;
+      pointer-events: none;
+      color: #737373;
+    }
+
+    .prefix-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: var(--dark);
+      background: #fafafa;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .prefix-input:hover {
+      border-color: #ef4d23;
+      background: #fffaf8;
+    }
+
+    .prefix-input .prefix {
+      color: #9ca3af;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .prefix-input .val {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prefix-input .copy-hint {
+      font-size: 10.5px;
+      color: var(--orange);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-form-save {
+      background: var(--orange);
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background 0.18s ease;
+    }
+
+    .btn-form-save:hover {
+      background: var(--orange-hover);
+    }
+
+    .btn-form-cancel {
+      font-size: 12px;
+      color: #525252;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-form-cancel:hover {
+      color: var(--dark);
+    }
+
+    .btn-form-x {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #737373;
+    }
+
+    .btn-form-x:hover {
+      background: #f5f5f5;
+      color: var(--dark);
+    }
+
+    /* Card 3 Demo Chips */
+    .mini-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      justify-content: center;
+    }
+
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #f5f2ee;
+      border: 1px solid #e5e2dc;
+      font-size: 11.5px;
+      color: #27272a;
+      font-weight: 500;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .mini-chip:hover {
+      background: var(--orange-soft);
+      border-color: rgba(239, 77, 35, 0.35);
+      color: var(--orange);
+    }
+
+    /* Main Content Sections */
+    .content-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 4px;
+    }
+
+    .section {
+      padding: 72px 0 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 96px 0 0;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 34px;
+      }
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.04em;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--orange);
+    }
+
+    .section-title {
+      margin: 6px 0 0;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+    }
+
+    .section-title .serif-em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .section-desc {
+      margin: 0;
+      max-width: 460px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: #404040;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      background: #ffffff;
+      color: var(--dark);
+    }
+
+    .filter-pill.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    /* Tray Container */
+    .section-tray {
+      background: var(--tray-bg);
+      border-radius: 26px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .section-tray {
+        padding: 24px;
+        border-radius: 30px;
+      }
+    }
+
+    /* Personal Demos Grid */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .demos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .demo-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid rgba(17, 24, 39, 0.05);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(239, 77, 35, 0.25);
+    }
+
+    .demo-card.hidden {
+      display: none;
+    }
+
+    .demo-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .demo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      background: #faf9f7;
+      color: var(--dark);
+    }
+
+    .demo-icon.orange {
+      background: #fff3ef;
+      color: var(--orange);
+      border-color: rgba(239, 77, 35, 0.16);
+    }
+
+    .demo-icon.slate {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    .demo-icon.amber {
+      background: #fefce8;
+      color: #a16207;
+      border-color: rgba(161, 98, 7, 0.16);
+    }
+
+    .demo-icon.indigo {
+      background: #eef2ff;
+      color: #4338ca;
+      border-color: rgba(67, 56, 202, 0.16);
+    }
+
+    .demo-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .demo-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: #f4f4f5;
+      color: #52525b;
+    }
+
+    .tag-pill.accent {
+      background: var(--orange-soft);
+      color: var(--orange);
+    }
+
+    .demo-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.3;
+    }
+
+    .demo-desc {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    .demo-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #faf9f7;
+      border: 1px dashed #e5e2dc;
+      border-radius: 12px;
+      padding: 9px 12px;
+      line-height: 1.5;
+    }
+
+    .cred-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--dark);
+      transition: all 0.16s ease;
+    }
+
+    .copy-chip:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .demo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .demo-url {
+      font-size: 12px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .demo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .demo-cta:hover {
+      background: var(--orange);
+      transform: translateX(1px);
+    }
+
+    /* Featured Enterprise Project Cards */
+    .project-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid rgba(17, 24, 39, 0.05);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .project-card {
+        padding: 32px;
+      }
+    }
+
+    .project-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f1f1f2;
+    }
+
+    @media (min-width: 768px) {
+      .project-header {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .project-role-line {
+      font-size: 13px;
+      color: var(--orange);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-title {
+      margin: 6px 0 0;
+      font-size: clamp(20px, 2.8vw, 26px);
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .project-time {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: var(--tray-bg);
+      color: #404040;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .kpi-item {
+      background: var(--tray-bg);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .kpi-value.accent {
+      color: var(--orange);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .project-body-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .project-body-grid {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    .sub-block-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-block-title::before {
+      content: '';
+      width: 3px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--orange);
+    }
+
+    .project-text {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    .duty-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .duty-list li {
+      font-size: 13.5px;
+      color: #374151;
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .duty-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--orange);
+    }
+
+    .duty-list strong {
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    /* Interactive 4-Layer Chain Panel */
+    .interactive-panel {
+      background: #faf9f7;
+      border: 1px solid #ece8e1;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 0;
+    }
+
+    .panel-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .step-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e5e2dc;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #52525b;
+      transition: all 0.18s ease;
+    }
+
+    .step-tab .num {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #a1a1aa;
+    }
+
+    .step-tab:hover {
+      border-color: rgba(239, 77, 35, 0.4);
+      color: var(--dark);
+    }
+
+    .step-tab.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+      box-shadow: 0 4px 12px rgba(11, 15, 26, 0.14);
+    }
+
+    .step-tab.active .num {
+      color: #ff9c82;
+    }
+
+    .step-detail {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #ece8e1;
+      min-height: 150px;
+    }
+
+    .step-detail h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--dark);
+    }
+
+    .step-detail p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    .step-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Interactive Question Simulator */
+    .sim-box {
+      border-top: 1px dashed #e2ddd4;
+      padding-top: 12px;
+    }
+
+    .sim-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .sim-btn {
+      padding: 5px 10px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #e5e2dc;
+      font-size: 12px;
+      color: #3f3f46;
+      transition: all 0.16s ease;
+    }
+
+    .sim-btn:hover, .sim-btn.active {
+      background: var(--orange-soft);
+      border-color: rgba(239, 77, 35, 0.4);
+      color: var(--orange);
+      font-weight: 500;
+    }
+
+    .sim-output {
+      background: #101522;
+      color: #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.65;
+      font-family: ui-monospace, SFMono-Regular, 'PingFang SC', 'Microsoft YaHei', monospace;
+    }
+
+    .sim-output .sim-tag {
+      color: #ff8a6b;
+      font-weight: 600;
+    }
+
+    /* Progression Connector */
+    .progression-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .progression-arrow span.pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #e5e2dc;
+      color: var(--dark);
+    }
+
+    /* Skills & Advantages */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .skills-layout {
+        grid-template-columns: 0.95fr 1.25fr;
+        gap: 18px;
+      }
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px;
+      border: 1px solid rgba(17, 24, 39, 0.05);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .skill-tile {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(17, 24, 39, 0.05);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-tile h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .skill-tile p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-pill {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: var(--tray-bg);
+      color: #27272a;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px;
+      border: 1px solid rgba(17, 24, 39, 0.05);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-item {
+        grid-template-columns: 220px 1fr;
+        gap: 28px;
+      }
+    }
+
+    .tl-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--orange);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-company {
+      margin: 4px 0 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .tl-role {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tl-stages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: var(--tray-bg);
+      font-size: 12px;
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .stage-pill .stage-time {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Contact Dark Card */
+    .contact-card {
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 640px) {
+      .contact-card {
+        padding: 56px 40px;
+        border-radius: 32px;
+      }
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(239, 77, 35, 0.25), transparent 70%);
+      top: -180px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    .contact-card h2 {
+      position: relative;
+      margin: 0;
+      font-size: clamp(26px, 4.5vw, 44px);
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-card h2 .serif-em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #ff8a6b;
+    }
+
+    .contact-sub {
+      position: relative;
+      margin: 14px auto 0;
+      max-width: 560px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .contact-actions {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .btn-contact-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #ffffff;
+      border-radius: 9999px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-contact-primary:hover {
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-contact-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-contact-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .contact-meta {
+      position: relative;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .footer {
+      padding: 28px 0 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--orange);
+    }
+
+    /* Contact Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 15, 26, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #525252;
+      background: #f5f5f5;
+    }
+
+    .modal-close:hover {
+      background: #e5e5e5;
+      color: var(--dark);
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .modal-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    .modal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--tray-bg);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .modal-row-info {
+      min-width: 0;
+    }
+
+    .modal-row-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .modal-row-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-copy-btn {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: var(--dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .modal-copy-btn:hover {
+      background: var(--orange);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-actions a, .modal-actions button {
+      flex: 1;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .modal-actions .primary {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .modal-actions .secondary {
+      background: #f4f4f5;
+      color: var(--dark);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--dark);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--orange);
+    }
+
+    /* Print Styles */
+    @media print {
+      body, .page-frame {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .nav-shell, .hero-video, .hero-overlay, .hero-actions, .tray-wrap, .filter-row, .sim-box, .contact-actions, .toast, .modal-backdrop, .btn-orange-pill, .demo-cta {
+        display: none !important;
+      }
+      .hero-frame {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        background: #ffffff !important;
+        padding: 16px 0 8px !important;
+        border-radius: 0 !important;
+        border-bottom: 2px solid #111827;
+      }
+      .hero-inner {
+        padding: 8px 0 !important;
+        text-align: left !important;
+        align-items: flex-start !important;
+      }
+      .hero-title {
+        font-size: 28px !important;
+        margin-top: 8px !important;
+      }
+      .section {
+        padding: 20px 0 0 !important;
+      }
+      .section-tray, .project-card, .demo-card, .info-card, .skill-tile, .timeline-item, .contact-card {
+        box-shadow: none !important;
+        border: 1px solid #d4d4d8 !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        break-inside: avoid;
+      }
+      .contact-card h2, .contact-sub, .contact-meta {
+        color: #111827 !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
-  <header class="site-nav" id="site-nav">
-    <div class="nav-inner">
-      <a href="#top" class="nav-brand">
-        <span class="brand-logo" aria-hidden="true">WY</span>
-        <span class="brand-name">王毅 · AI 产品经理</span>
+
+  <!-- Floating Pill Navigation -->
+  <header class="nav-shell" id="navShell">
+    <nav class="nav-pill" aria-label="主导航">
+      <a href="#home" class="brand">
+        <!-- Exact 8-petal orange flower SVG -->
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="3.5" fill="#ef4d23"/>
+          <circle cx="26" cy="16" r="3.5" fill="#ef4d23"/>
+          <circle cx="23.07" cy="23.07" r="3.5" fill="#ef4d23"/>
+          <circle cx="16" cy="26" r="3.5" fill="#ef4d23"/>
+          <circle cx="8.93" cy="23.07" r="3.5" fill="#ef4d23"/>
+          <circle cx="6" cy="16" r="3.5" fill="#ef4d23"/>
+          <circle cx="8.93" cy="8.93" r="3.5" fill="#ef4d23"/>
+          <circle cx="16" cy="6" r="3.5" fill="#ef4d23"/>
+          <circle cx="23.07" cy="8.93" r="3.5" fill="#ef4d23"/>
+        </svg>
+        <span>王毅 · AI 产品经理</span>
       </a>
 
-      <nav aria-label="主导航">
-        <ul class="nav-links">
-          <li><a href="#pillars-section">核心能力</a></li>
-          <li><a href="#projects-section">代表项目</a></li>
-          <li><a href="#demo-section">产品 Demo</a></li>
-          <li><a href="#resume-section">个人简历</a></li>
-          <li><a href="#articles-section">深度文章</a></li>
-        </ul>
-      </nav>
+      <div class="nav-links">
+        <a href="#home" class="nav-link active" data-section="home">首页<span class="dot"></span></a>
+        <a href="#demos" class="nav-link" data-section="demos">产品 Demo<span class="dot"></span></a>
+        <a href="#projects" class="nav-link" data-section="projects">核心项目<span class="dot"></span></a>
+        <a href="#skills" class="nav-link" data-section="skills">核心能力<span class="dot"></span></a>
+        <a href="#experience" class="nav-link" data-section="experience">工作经历<span class="dot"></span></a>
+        <button type="button" class="nav-link nav-link-accent" onclick="window.print()" title="打印或另存为 PDF 简历">
+          打印简历
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        </button>
+      </div>
 
-      <button type="button" class="nav-cta" data-copy="15294306803">复制手机号联系</button>
-    </div>
+      <div class="nav-right">
+        <button type="button" class="icon-btn" onclick="window.print()" title="打印 / 保存为 PDF 简历" aria-label="打印简历">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        </button>
+        <button type="button" class="btn-orange-pill" onclick="openContactModal()">
+          <span class="label-desktop">联系合作 / 获取简历</span>
+          <span class="label-mobile">联系我</span>
+          <span class="btn-circle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开菜单" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div class="mobile-menu" id="mobileMenu" role="menu">
+        <a href="#home" onclick="closeMobileMenu()">首页 <span>→</span></a>
+        <a href="#demos" onclick="closeMobileMenu()">产品 Demo（4 个独立作品） <span>→</span></a>
+        <a href="#projects" onclick="closeMobileMenu()">核心企业项目 <span>→</span></a>
+        <a href="#skills" onclick="closeMobileMenu()">个人优势与能力栈 <span>→</span></a>
+        <a href="#experience" onclick="closeMobileMenu()">工作与实习经历 <span>→</span></a>
+        <button type="button" onclick="closeMobileMenu(); window.print();">打印 / 保存 PDF 简历 <span>↓</span></button>
+      </div>
+    </nav>
   </header>
 
-  <main id="top">
-    <!-- Hero Band: Brixly Centered Headline + Interactive Tabbed Showcase Stage -->
-    <section class="hero-band">
-      <div class="container">
-        <div class="hero-center">
-          <div class="hero-eyebrow">Wang Yi · AI Product Manager · 南京</div>
-          <h1 class="hero-title">把大模型能力，<br />做成一线真正好用的 AI 产品</h1>
-          <p class="hero-subtitle">
-            计算机科学与技术本科，2 年企业级 AI 产品经验。完整经历传统 BI 报表搭建、BI 报表 AI 化升级与智能客服投诉预警系统落地，熟悉 RAG 知识库整理、Agent 流程设计与 Prompt 调优，擅长用指标词典与错题评测解决大模型“答不准”的问题。
+  <!-- Main Outer Frame -->
+  <div class="page-frame">
+
+    <!-- HERO SECTION -->
+    <section class="hero-frame" id="home">
+      <video
+        class="hero-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        disableRemotePlayback
+        webkit-playsinline="true"
+        x5-playsinline="true"
+        poster="https://images.unsplash.com/photo-1557683316-973673baf926?w=1600&q=60"
+        aria-hidden="true"
+      >
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260424_064411_9e9d7f84-9277-41f4-ab10-59172d89e6be.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="sparkle" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          </span>
+          <span>AI 产品经理 · 南京 · 近 2 年大模型落地经验</span>
+        </div>
+
+        <h1 class="hero-title">
+          把大模型能力，做成一线<br />
+          <span class="serif-accent">真正好用的</span> AI 产品
+        </h1>
+
+        <p class="hero-sub">
+          计算机科学与技术本科，完整经历 BI 搭建 → BI AI 化落地。<br class="hide-xs" />
+          熟悉 RAG 知识库、Agent 流程设计与 Prompt 调优，能独立跑通方案到效果验证。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#demos" class="btn-dark">
+            <span>立即体验产品 Demo</span>
+            <span class="arrow-circle" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </a>
+          <a href="#projects" class="btn-light">查看核心项目</a>
+        </div>
+
+        <!-- Dashboard Preview Tray -->
+        <div class="tray-wrap">
+          <div class="dashboard-tray">
+            <div class="dash-grid">
+
+              <!-- Card 1: Core Metrics + Gauge -->
+              <div class="dash-card" id="cardMetric">
+                <div>
+                  <div class="dash-card-header">
+                    <span class="dash-card-title" id="mTitle">查询准确率</span>
+                    <span class="dash-card-period" id="mPeriod">国网 AI 化升级</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-big" id="mValue">91%</span>
+                    <span class="delta-pill positive" id="mDelta">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                      初期约 65% → 91%
+                    </span>
+                  </div>
+                  <div class="metric-caption" id="mCaption">平均 5 秒内返回分析结果</div>
+                </div>
+
+                <div class="gauge-box">
+                  <div class="gauge-label-top" id="mGaugeTop">高频场景查数准确率</div>
+                  <svg class="gauge-svg" id="gauge1" viewBox="0 0 200 120" aria-label="指标刻度仪表盘"></svg>
+                  <div class="gauge-ends">
+                    <span id="mMin">初期 65%</span>
+                    <span id="mMax">100%</span>
+                  </div>
+                </div>
+
+                <div class="segmented" role="tablist" aria-label="切换项目指标">
+                  <button type="button" class="active" role="tab" aria-selected="true" onclick="switchMetricCard('accuracy', this)">查询准确率</button>
+                  <button type="button" role="tab" aria-selected="false" onclick="switchMetricCard('efficiency', this)">报表提效</button>
+                </div>
+              </div>
+
+              <!-- Card 2: Quick Jump / Contact Form Card -->
+              <div class="dash-card">
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label" for="quickSection">快速查看模块</label>
+                    <div class="select-wrap">
+                      <select id="quickSection">
+                        <option value="#demos">个人独立作品（4 个 Demo）</option>
+                        <option value="#projects">国网 BI 平台 AI 化升级</option>
+                        <option value="#project2">供电经营 BI 报表系统搭建</option>
+                        <option value="#experience">南京青米 · 白橡日记实习</option>
+                        <option value="#skills">个人优势与核心能力栈</option>
+                      </select>
+                      <span class="chevron" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="focusDimension">经历关注方向</label>
+                    <div class="select-wrap">
+                      <select id="focusDimension" onchange="handleDimensionChange(this.value)">
+                        <option value="rag">RAG 指标知识库 & 口径治理</option>
+                        <option value="agent">Agent 工具调用 & 兜底交互</option>
+                        <option value="demo">独立产品原型 & 前端实现</option>
+                      </select>
+                      <span class="chevron" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <span class="form-label">联系电话（点击复制）</span>
+                    <button type="button" class="prefix-input" onclick="copyText('15294306803', '已复制电话：152 9430 6803')">
+                      <span class="prefix">#</span>
+                      <span class="val">152 9430 6803</span>
+                      <span class="copy-hint">复制</span>
+                    </button>
+                  </div>
+
+                  <div class="form-group">
+                    <span class="form-label">联系邮箱（点击复制）</span>
+                    <button type="button" class="prefix-input" onclick="copyText('dinaranurcahyani8477@gmail.com', '已复制邮箱：dinaranurcahyani8477@gmail.com')">
+                      <span class="prefix">#</span>
+                      <span class="val">dinaranurcahyani8477@gmail.com</span>
+                      <span class="copy-hint">复制</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-footer">
+                  <button type="button" class="btn-form-save" onclick="jumpToSelected()">前往查看</button>
+                  <button type="button" class="btn-form-cancel" onclick="openContactModal()">更多联系</button>
+                  <button type="button" class="btn-form-x" onclick="resetQuickForm()" title="重置筛选" aria-label="重置筛选">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 3: Personal Demos Preview + Gauge -->
+              <div class="dash-card">
+                <div>
+                  <div class="dash-card-header">
+                    <span class="dash-card-title" id="dTitle">个人作品集 (Demos)</span>
+                    <span class="dash-card-period" id="dPeriod">可在线体验</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-big" id="dValue">4 个</span>
+                    <span class="delta-pill orange" id="dDelta">已部署上线</span>
+                  </div>
+                  <div class="metric-caption" id="dCaption">独立设计与前端原型演示集合</div>
+                </div>
+
+                <div id="demoCardView">
+                  <div class="gauge-box">
+                    <svg class="gauge-svg" id="gauge2" viewBox="0 0 200 120" aria-label="作品状态仪表盘"></svg>
+                  </div>
+                  <div class="mini-chips" id="demoMiniChips">
+                    <a href="https://tiancaizhongdang.github.io/jianli/app/" target="_blank" rel="noopener noreferrer" class="mini-chip">嚼两口 ↗</a>
+                    <a href="https://tiancaizhongdang.github.io/jianli/unheard/" target="_blank" rel="noopener noreferrer" class="mini-chip">UNHEARD ↗</a>
+                    <a href="https://tiancaizhongdang.github.io/jianli/sop-demo/" target="_blank" rel="noopener noreferrer" class="mini-chip">剪辑 SOP ↗</a>
+                    <a href="https://tiancaizhongdang.github.io/jianli/soundweave/" target="_blank" rel="noopener noreferrer" class="mini-chip">SoundWeave ↗</a>
+                  </div>
+                </div>
+
+                <div class="segmented" role="tablist" aria-label="切换作品与能力视角">
+                  <button type="button" class="active" role="tab" aria-selected="true" onclick="switchDemoCard('demos', this)">在线体验</button>
+                  <button type="button" role="tab" aria-selected="false" onclick="switchDemoCard('stack', this)">核心能力</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="content-container">
+
+      <!-- SECTION 1: PERSONAL DEMOS -->
+      <section class="section" id="demos">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">PRODUCT DEMOS · 独立作品</div>
+            <h2 class="section-title">亲手做出来的 <span class="serif-em">4 个交互作品</span></h2>
+          </div>
+          <div class="filter-row" role="tablist" aria-label="作品分类筛选">
+            <button type="button" class="filter-pill active" onclick="filterDemos('all', this)">全部 (4)</button>
+            <button type="button" class="filter-pill" onclick="filterDemos('ai', this)">AI 体验</button>
+            <button type="button" class="filter-pill" onclick="filterDemos('prototype', this)">产品原型</button>
+            <button type="button" class="filter-pill" onclick="filterDemos('workflow', this)">工作流</button>
+            <button type="button" class="filter-pill" onclick="filterDemos('audio', this)">音频应用</button>
+          </div>
+        </div>
+
+        <div class="section-tray">
+          <div class="demos-grid">
+
+            <!-- Demo 1: 嚼两口 -->
+            <article class="demo-card" data-category="ai">
+              <div>
+                <div class="demo-top">
+                  <div class="demo-icon orange" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c4.4 0 8-3.1 8-7H4c0 3.9 3.6 7 8 7Z"/><path d="M7 13c0-2.8 2.2-5 5-5s5 2.2 5 5"/><path d="M9 5c0 1 .8 1.5.8 2.5"/><path d="M14.5 4.5c0 1 .8 1.5.8 2.5"/></svg>
+                  </div>
+                  <div class="demo-meta">
+                    <div class="demo-badges">
+                      <span class="tag-pill accent">AI 情绪陪伴</span>
+                      <span class="tag-pill">可登录体验 Demo</span>
+                    </div>
+                    <h3 class="demo-title">嚼两口</h3>
+                  </div>
+                </div>
+                <p class="demo-desc">随便嚼两口，随便聊聊 · 轻量级 AI 情绪陪伴体验 Demo。</p>
+              </div>
+
+              <div class="demo-note">
+                手机打开体验最好 · 点击下方可直接复制演示账号：
+                <div class="cred-row">
+                  <button type="button" class="copy-chip" onclick="copyText('13800000001', '已复制演示账号：13800000001')">
+                    <span>账号</span><strong>13800000001</strong>
+                  </button>
+                  <button type="button" class="copy-chip" onclick="copyText('SX123456', '已复制演示密码：SX123456')">
+                    <span>密码</span><strong>SX123456</strong>
+                  </button>
+                </div>
+              </div>
+
+              <div class="demo-foot">
+                <span class="demo-url">/jianli/app/</span>
+                <a href="https://tiancaizhongdang.github.io/jianli/app/" target="_blank" rel="noopener noreferrer" class="demo-cta">
+                  打开体验
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Demo 2: UNHEARD -->
+            <article class="demo-card" data-category="prototype">
+              <div>
+                <div class="demo-top">
+                  <div class="demo-icon slate" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 6.4 2.6"/></svg>
+                  </div>
+                  <div class="demo-meta">
+                    <div class="demo-badges">
+                      <span class="tag-pill accent">独立产品设计</span>
+                      <span class="tag-pill">零依赖原生前端</span>
+                    </div>
+                    <h3 class="demo-title">UNHEARD · 唱片百科 App 原型</h3>
+                  </div>
+                </div>
+                <p class="demo-desc">扫封面查唱片、城市唱片地图找店、社区分享听片笔记，5 个页面零依赖原生前端实现。</p>
+              </div>
+
+              <div class="demo-note">
+                演示模式：点按只展示界面动效，随后自动回到初始状态；纯前端原型，演示数据。
+              </div>
+
+              <div class="demo-foot">
+                <span class="demo-url">/jianli/unheard/</span>
+                <a href="https://tiancaizhongdang.github.io/jianli/unheard/" target="_blank" rel="noopener noreferrer" class="demo-cta">
+                  观看演示
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Demo 3: 视频剪辑 SOP -->
+            <article class="demo-card" data-category="workflow">
+              <div>
+                <div class="demo-top">
+                  <div class="demo-icon amber" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                  </div>
+                  <div class="demo-meta">
+                    <div class="demo-badges">
+                      <span class="tag-pill accent">AI + 人工关卡</span>
+                      <span class="tag-pill">工作流演示</span>
+                    </div>
+                    <h3 class="demo-title">视频剪辑 SOP · 工作流演示</h3>
+                  </div>
+                </div>
+                <p class="demo-desc">长录像 → 竖屏短视频 → 定时发布 → 数据复盘 · 一条把 AI 与人工关卡串起来的本地内容流水线。</p>
+              </div>
+
+              <div class="demo-note">
+                演示页面，只展示界面与流程，数据为公开快照，不能操作。
+              </div>
+
+              <div class="demo-foot">
+                <span class="demo-url">/jianli/sop-demo/</span>
+                <a href="https://tiancaizhongdang.github.io/jianli/sop-demo/" target="_blank" rel="noopener noreferrer" class="demo-cta">
+                  查看演示
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Demo 4: 声织 SoundWeave -->
+            <article class="demo-card" data-category="audio">
+              <div>
+                <div class="demo-top">
+                  <div class="demo-icon indigo" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  </div>
+                  <div class="demo-meta">
+                    <div class="demo-badges">
+                      <span class="tag-pill accent">实时音频合成</span>
+                      <span class="tag-pill">附安卓版 APK</span>
+                    </div>
+                    <h3 class="demo-title">声织 SoundWeave · 会听心跳的助眠音乐</h3>
+                  </div>
+                </div>
+                <p class="demo-desc">戴着手表躺下，不用选歌：心率带着钢琴节奏慢慢变慢，入睡后自动淡出；纯前端本地实时合成，另附安卓版 APK。</p>
+              </div>
+
+              <div class="demo-note">
+                纯前端本地实时音频合成，无需外部音频接口；页面内可了解安卓版 APK。
+              </div>
+
+              <div class="demo-foot">
+                <span class="demo-url">/jianli/soundweave/</span>
+                <a href="https://tiancaizhongdang.github.io/jianli/soundweave/" target="_blank" rel="noopener noreferrer" class="demo-cta">
+                  打开体验
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ENTERPRISE PROJECTS -->
+      <section class="section" id="projects">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">WORK PROJECTS · 代表项目</div>
+            <h2 class="section-title">从 <span class="serif-em">BI 数据底座</span> 到 AI 化落地</h2>
+          </div>
+          <p class="section-desc">南京奥途信息技术有限公司（2024.10 – 2026.11）· 先搭好统一指标字典，再升级为大模型自然语言查数与自动成表。</p>
+        </div>
+
+        <div class="section-tray">
+
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <div class="project-role-line">
+                  <span>项目一 · 核心负责</span>
+                  <span class="tag-pill accent">AI 产品经理</span>
+                  <span class="tag-pill">光明大模型</span>
+                  <span class="tag-pill">RAG + Agent</span>
+                </div>
+                <h3 class="project-title">国网供电公司企业级 BI 报表平台 AI 化升级</h3>
+              </div>
+              <span class="project-time">2025.07 – 2026.11</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-item">
+                <div class="kpi-value accent">65% → 91%</div>
+                <div class="kpi-label">高频查询场景准确率</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-value">≤ 5 秒</div>
+                <div class="kpi-label">平均响应时间</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-value">半天 → 15分钟</div>
+                <div class="kpi-label">常规报表制作耗时</div>
+              </div>
+              <div class="kpi-item">
+                <div class="kpi-value">约 150 人</div>
+                <div class="kpi-label">稳定服务内部骨干与管理层</div>
+              </div>
+            </div>
+
+            <div class="project-body-grid">
+              <div>
+                <h4 class="sub-block-title">项目背景</h4>
+                <p class="project-text">
+                  传统 BI 报表上线后虽统一了固定看板，但管理层和业务人员遇到临时查数、跨维度分析或定制报表时，仍需人工导表整理，耗时半天且容易出错。本项目在原有 BI 基础上，依托国网内网光明大模型，结合 RAG 知识库与 Agent 能力，实现“一句话提问查数、自动画图、一键生成报表”的 AI 化升级。
+                </p>
+
+                <h4 class="sub-block-title">核心职责</h4>
+                <ul class="duty-list">
+                  <li><strong>高频场景拆解：</strong>结合前期传统 BI 使用情况，梳理售电量、综合线损率、片区同比环比等临时查询与报表场景，拆解功能点，输出需求文档与原型图，跟进研发测试上线。</li>
+                  <li><strong>RAG 指标知识库搭建与维护：</strong>将高频电力指标的口语别名、统一定义、计算公式与表字段整理成结构化知识库；提问时先查知识库确认口径，再由大模型查询分析，减少算错和胡编。</li>
+                  <li><strong>Agent 流程与交互设计：</strong>梳理“理解问题—拆解步骤—调用数据查询与绘图工具—总结结果”体验闭环，补充问题不清时的主动反问、连续追问，以及工具失败自动重试或提示兜底机制。</li>
+                  <li><strong>产品链路调优：</strong>按“提问—口径—取数—成表”拆解链路，从场景优先级、口径知识库、Prompt 与示例、错题归因四层优化，建立周迭代回归机制。</li>
+                </ul>
+              </div>
+
+              <!-- Interactive 4-Layer Chain + Simulator -->
+              <div class="interactive-panel">
+                <div class="panel-header-row">
+                  <h4 class="panel-title">四层链路调优拆解</h4>
+                  <span class="panel-hint">点击节点查看做法</span>
+                </div>
+
+                <div class="step-tabs" role="tablist" aria-label="四层链路调优">
+                  <button type="button" class="step-tab active" role="tab" aria-selected="true" onclick="selectChainStep(0, this)">
+                    <span class="num">01</span><span>提问</span>
+                  </button>
+                  <button type="button" class="step-tab" role="tab" aria-selected="false" onclick="selectChainStep(1, this)">
+                    <span class="num">02</span><span>口径</span>
+                  </button>
+                  <button type="button" class="step-tab" role="tab" aria-selected="false" onclick="selectChainStep(2, this)">
+                    <span class="num">03</span><span>取数</span>
+                  </button>
+                  <button type="button" class="step-tab" role="tab" aria-selected="false" onclick="selectChainStep(3, this)">
+                    <span class="num">04</span><span>成表</span>
+                  </button>
+                </div>
+
+                <div class="step-detail" id="chainDetail"></div>
+
+                <div class="sim-box">
+                  <div class="panel-header-row">
+                    <span class="panel-title" style="font-size:12.5px;">查数流程示意</span>
+                    <span class="panel-hint">仅演示交互链路，非真实业务数据</span>
+                  </div>
+                  <div class="sim-prompts">
+                    <button type="button" class="sim-btn active" onclick="selectSim(0, this)">售电量同比</button>
+                    <button type="button" class="sim-btn" onclick="selectSim(1, this)">综合线损率</button>
+                    <button type="button" class="sim-btn" onclick="selectSim(2, this)">模糊提问反问</button>
+                  </div>
+                  <div class="sim-output" id="simOutput"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="progression-arrow">
+            <span class="pill">↑ 指标字典与数据结构，直接成为 AI 升级 RAG 知识库底座</span>
+          </div>
+
+          <!-- Project 2 -->
+          <article class="project-card" id="project2">
+            <div class="project-header">
+              <div>
+                <div class="project-role-line">
+                  <span>项目二 · 前期底座</span>
+                  <span class="tag-pill">数据工程师</span>
+                  <span class="tag-pill">BI 看板</span>
+                  <span class="tag-pill">指标字典</span>
+                </div>
+                <h3 class="project-title">供电经营 BI 报表系统搭建</h3>
+              </div>
+              <span class="project-time">2024.10 – 2025.06</span>
+            </div>
+
+            <div class="project-body-grid" style="margin-top:20px;">
+              <div>
+                <h4 class="sub-block-title">项目背景</h4>
+                <p class="project-text" style="margin-bottom:0;">
+                  供电公司营销、配网等业务数据分散在多个系统中，管理层查看经营数据缺乏统一入口，日常周/月报依赖人工多系统导表汇总。项目旨在搭建统一的传统 BI 经营看板与固定报表平台。
+                </p>
+              </div>
+              <div>
+                <h4 class="sub-block-title">职责与成果</h4>
+                <ul class="duty-list">
+                  <li><strong>指标口径与需求梳理：</strong>配合业务部门梳理售电量、线损率、故障抢修等核心经营指标的计算口径与统计维度，整理输出统一的指标字典与报表需求文档。</li>
+                  <li><strong>固定看板与报表原型设计：</strong>负责经营看板、多维筛选查询及常规周/月报模板原型设计与字段配置跟进，协调研发完成数据对接与测试上线。</li>
+                  <li><strong>项目成果：</strong>替代多系统手工汇总，减少跨部门口径不一致问题；沉淀的指标字典与数据结构直接支撑后续 BI 报表 AI 化升级。</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECTION 3: SKILLS & ADVANTAGES -->
+      <section class="section" id="skills">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">CORE CAPABILITIES · 能力与优势</div>
+            <h2 class="section-title">懂业务、<span class="serif-em">懂技术边界</span>、能落地</h2>
+          </div>
+        </div>
+
+        <div class="section-tray">
+          <div class="skills-layout">
+            <div class="info-card">
+              <h4 class="sub-block-title">个人优势</h4>
+              <ul class="duty-list" style="margin-bottom:18px;">
+                <li><strong>AI 产品全流程经验：</strong>计算机专业，近 2 年 AI 产品经验，走过 BI 搭建 → BI AI 化落地。懂 RAG 知识库、Agent 流程、Prompt 调优与效果测试，能独立跑通方案到效果验证。</li>
+                <li><strong>需求到上线闭环：</strong>能独立做需求梳理、原型交互与文档，推进跨团队评审并跟进研发测试上线。</li>
+              </ul>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; border-top:1px solid #f1f1f2;">
+                <span class="tag-pill accent">计算机科学与技术 · 本科</span>
+                <span class="tag-pill">期望方向：AI 产品经理</span>
+                <span class="tag-pill">所在城市：南京</span>
+              </div>
+            </div>
+
+            <div class="skills-grid">
+              <div class="skill-tile">
+                <h3>AI 产品落地</h3>
+                <p>聚焦解决大模型“答不准、难落地”的工程化与体验问题。</p>
+                <div class="pill-cloud">
+                  <span class="skill-pill">RAG 知识库</span>
+                  <span class="skill-pill">Agent 流程</span>
+                  <span class="skill-pill">Prompt 调优</span>
+                  <span class="skill-pill">错题归因评测</span>
+                  <span class="skill-pill">回归测试集</span>
+                  <span class="skill-pill">反问与兜底</span>
+                </div>
+              </div>
+
+              <div class="skill-tile">
+                <h3>B 端与产品设计</h3>
+                <p>用清晰的指标字典与交互原型降低业务与研发沟通成本。</p>
+                <div class="pill-cloud">
+                  <span class="skill-pill">高频场景拆解</span>
+                  <span class="skill-pill">PRD 文档</span>
+                  <span class="skill-pill">指标字典</span>
+                  <span class="skill-pill">交互原型</span>
+                  <span class="skill-pill">BI 看板</span>
+                  <span class="skill-pill">需求跟进上线</span>
+                </div>
+              </div>
+
+              <div class="skill-tile">
+                <h3>技术与原型实现</h3>
+                <p>有软件开发实习底色，能直连表结构并与研发高效对齐。</p>
+                <div class="pill-cloud">
+                  <span class="skill-pill">Python</span>
+                  <span class="skill-pill">SQL / 表设计</span>
+                  <span class="skill-pill">接口联调</span>
+                  <span class="skill-pill">前端原型</span>
+                  <span class="skill-pill">小程序开发</span>
+                  <span class="skill-pill">缺陷定位修复</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WORK & INTERNSHIP TIMELINE -->
+      <section class="section" id="experience">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">EXPERIENCE · 履历时间轴</div>
+            <h2 class="section-title">工作与实习经历</h2>
+          </div>
+        </div>
+
+        <div class="section-tray">
+          <div class="timeline">
+
+            <div class="timeline-item">
+              <div>
+                <div class="tl-date">2024.10 – 2026.11</div>
+                <h3 class="tl-company">南京奥途信息技术有限公司</h3>
+                <div class="tl-role">BI 数据工程 → 企业级 AI 产品经理</div>
+              </div>
+              <div>
+                <div class="tl-stages">
+                  <span class="stage-pill">AI 产品经理 <span class="stage-time">2025.07 – 2026.11</span></span>
+                  <span class="stage-pill">数据工程师 <span class="stage-time">2024.10 – 2025.06</span></span>
+                </div>
+                <ul class="duty-list">
+                  <li>负责国网供电公司企业级 BI 报表平台 AI 化升级，依托内网光明大模型落地 RAG 指标知识库与 Agent 自然语言查数成表，准确率由约 65% 提升至 91%，平均响应 5 秒内。</li>
+                  <li>前期主导供电经营 BI 报表系统指标口径字典梳理与看板原型设计，完成多系统数据入口统一，直接沉淀为 AI 知识库底座。</li>
+                  <li>建立高频业务测试题库与知识库维护规范，支撑常规报表制作时间由半天缩短至约 15 分钟，稳定服务约 150 人。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div>
+                <div class="tl-date">2023.06 – 2023.09</div>
+                <h3 class="tl-company">南京青米软件有限公司</h3>
+                <div class="tl-role">软件开发实习生 · 白橡日记</div>
+              </div>
+              <div>
+                <ul class="duty-list">
+                  <li>负责<strong>白橡日记</strong>前端 / 小程序端功能模块开发，依据产品原型与 UI 设计稿完成页面搭建与交互逻辑实现；基于 Python 完成后端业务模块与接口开发，参与数据表结构设计与 SQL 编写。</li>
+                  <li>负责前后端接口对接、联调及异常状态处理，主动对齐字段与状态定义，将问题解决在提测前以减少返工。</li>
+                  <li><strong>项目成果：</strong>独立交付 <strong>3 个</strong>功能模块并随版本上线；累计修复 <strong>20 项</strong>功能与接口缺陷，推动版本按计划发布。</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CONTACT -->
+      <section class="section" id="contact">
+        <div class="contact-card">
+          <h2>期待与你聊聊 <span class="serif-em">AI 产品落地</span></h2>
+          <p class="contact-sub">
+            无论是 RAG 知识库建设、Agent 交互流程设计，还是上述 4 个独立 Demo 的产品思考，都很欢迎随时交流。
           </p>
-          <div class="hero-actions">
-            <a href="#projects-section" class="btn-primary">查看代表项目</a>
-            <a href="app/" target="_blank" rel="noopener" class="btn-secondary">体验我的小产品「嚼两口」→</a>
+
+          <div class="contact-actions">
+            <button type="button" class="btn-contact-primary" onclick="copyText('15294306803', '已复制电话：152 9430 6803')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              复制电话 · 152 9430 6803
+            </button>
+            <button type="button" class="btn-contact-ghost" onclick="copyText('dinaranurcahyani8477@gmail.com', '已复制邮箱：dinaranurcahyani8477@gmail.com')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              复制邮箱
+            </button>
+            <a href="mailto:dinaranurcahyani8477@gmail.com" class="btn-contact-ghost">发送邮件 →</a>
+            <button type="button" class="btn-contact-ghost" onclick="window.print()">打印 / 保存 PDF</button>
+          </div>
+
+          <div class="contact-meta">
+            <span>王毅 · AI 产品经理</span>
+            <span>计算机科学与技术</span>
+            <span>dinaranurcahyani8477@gmail.com</span>
           </div>
         </div>
+      </section>
 
-        <!-- Interactive Tabbed Product Showcase Window -->
-        <div class="showcase-stage">
-          <div class="stage-toolbar">
-            <div class="stage-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="stage-tabs" role="tablist" aria-label="产品预览切换">
-              <button type="button" class="stage-tab active" data-stage="workspace" role="tab">AI 产品工作流</button>
-              <button type="button" class="stage-tab" data-stage="chatbi" role="tab">BI 报表 AI 化升级</button>
-              <button type="button" class="stage-tab" data-stage="ticket" role="tab">客服投诉预警</button>
-            </div>
-            <span class="stage-caption-pill" id="stage-pill">0–1 PRODUCT ARCHITECTURE</span>
-          </div>
-
-          <div class="stage-viewport">
-            <!-- Tab 1: AI PM Profile & Workflow -->
-            <div class="pixel-panel active" data-panel="workspace">
-              <div class="px-grid-2">
-                <div class="px-box">
-                  <div class="px-box-title">PLAYER STATUS · 角色档案</div>
-                  <ul class="px-kv-list">
-                    <li><span>NAME / 姓名</span><strong>王毅 (Wang Yi)</strong></li>
-                    <li><span>CLASS / 岗位</span><strong>AI 产品经理 · 2 年经验</strong></li>
-                    <li><span>DEGREE / 学历</span><strong>计算机科学与技术 · 本科</strong></li>
-                    <li><span>COMPANY / 履历</span><strong>南京奥途信息技术</strong></li>
-                    <li><span>MAIN QUEST</span><strong>电力行业企业级 AI 0→1 落地</strong></li>
-                  </ul>
-                </div>
-                <div class="px-box">
-                  <div class="px-box-title">WORKFLOW · 我的 AI 落地四步法</div>
-                  <div class="px-steps">
-                    <div class="px-step">
-                      <div class="px-step-num">STEP 01</div>
-                      <div class="px-step-txt">一线访谈与场景拆解</div>
-                    </div>
-                    <div class="px-step">
-                      <div class="px-step-num">STEP 02</div>
-                      <div class="px-step-txt">RAG 指标知识库与口径约束</div>
-                    </div>
-                    <div class="px-step">
-                      <div class="px-step-num">STEP 03</div>
-                      <div class="px-step-txt">Prompt 调优与错题评测</div>
-                    </div>
-                    <div class="px-step">
-                      <div class="px-step-num">STEP 04</div>
-                      <div class="px-step-txt">Agent 闭环与内网脱敏部署</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 2: ChatBI Live Pixel Terminal -->
-            <div class="pixel-panel" data-panel="chatbi">
-              <div class="px-grid-2">
-                <div class="px-box">
-                  <div class="px-box-title">CHATBI TERMINAL · 一句话查数演示</div>
-                  <div class="px-chat-log">
-                    <div class="px-msg-user">&gt; 查一下本月重点片区售电量同比，并生成趋势图</div>
-                    <div class="px-msg-ai">
-                      <code>[已命中 RAG 指标知识库 · 口径已校验]</code><br />
-                      已完成 Agent 拆解与查数，响应 <strong>约 5 秒</strong>，查数准确率 <strong>91%</strong>。<br />
-                      报表已自动生成，制作耗时从 <strong>半天 → 15 分钟</strong>。
-                    </div>
-                  </div>
-                </div>
-                <div class="px-box">
-                  <div class="px-box-title">ACCURACY GROWTH · 准确率迭代</div>
-                  <div class="px-bars">
-                    <div class="px-bar-col">
-                      <div class="px-bar" style="height: 65%"></div>
-                      <span class="px-bar-lbl">V1 65%</span>
-                    </div>
-                    <div class="px-bar-col">
-                      <div class="px-bar" style="height: 76%"></div>
-                      <span class="px-bar-lbl">V2 76%</span>
-                    </div>
-                    <div class="px-bar-col">
-                      <div class="px-bar" style="height: 85%"></div>
-                      <span class="px-bar-lbl">V3 85%</span>
-                    </div>
-                    <div class="px-bar-col">
-                      <div class="px-bar highlight" style="height: 92%"></div>
-                      <span class="px-bar-lbl">NOW 91%</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 3: Complaint Risk Radar Pipeline -->
-            <div class="pixel-panel" data-panel="ticket">
-              <div class="px-grid-2">
-                <div class="px-box">
-                  <div class="px-box-title">HYBRID STRATEGY · 规则 + 大模型分层预警</div>
-                  <div class="px-layers">
-                    <div class="px-layer">
-                      <span class="px-layer-badge">L1 规则兜底</span>
-                      <span class="px-layer-desc">医疗设备停电、24 小时重复停电等强规则拦截</span>
-                    </div>
-                    <div class="px-layer">
-                      <span class="px-layer-badge mid">L2 预测打分</span>
-                      <span class="px-layer-desc">结合脱敏来电频次、停电与电费异常识别隐性风险</span>
-                    </div>
-                    <div class="px-layer">
-                      <span class="px-layer-badge llm">L3 大模型</span>
-                      <span class="px-layer-desc">六大场景三级标签：分类、情绪识别、推荐回复</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="px-box">
-                  <div class="px-box-title">PILOT RESULTS · 试点营业厅成果</div>
-                  <ul class="px-kv-list">
-                    <li><span>诉求自动分类准确率</span><strong>93%</strong></li>
-                    <li><span>单条诉求处理时长</span><strong>缩短 35%</strong></li>
-                    <li><span>高风险诉求识别率</span><strong>92%</strong></li>
-                    <li><span>高风险提前预警命中</span><strong>78%</strong></li>
-                    <li><span>试点营业厅投诉量同比</span><strong>下降 18%</strong></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage-footer-bar">
-            <p class="stage-desc" id="stage-desc">
-              <strong>全流程 AI 产品落地：</strong>从前期 BI 指标口径沉淀、RAG 知识库搭建、Agent 流程设计与 Prompt 调优，到客户内网安全部署。
-            </p>
-            <a href="#projects-section" class="btn-secondary" style="padding: 8px 16px; font-size: 0.82rem;">查看项目详情 ↓</a>
-          </div>
+      <footer class="footer">
+        <div>© 2026 王毅 · AI 产品经理个人主页</div>
+        <div class="footer-links">
+          <a href="https://tiancaizhongdang.github.io/jianli/app/" target="_blank" rel="noopener noreferrer">嚼两口</a>
+          <a href="https://tiancaizhongdang.github.io/jianli/unheard/" target="_blank" rel="noopener noreferrer">UNHEARD</a>
+          <a href="https://tiancaizhongdang.github.io/jianli/sop-demo/" target="_blank" rel="noopener noreferrer">视频剪辑 SOP</a>
+          <a href="https://tiancaizhongdang.github.io/jianli/soundweave/" target="_blank" rel="noopener noreferrer">SoundWeave</a>
         </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleModalBackdrop(event)">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeContactModal()" aria-label="关闭弹窗">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h3 class="modal-title" id="modalTitle">联系王毅</h3>
+      <p class="modal-sub">AI 产品经理 · 计算机科学与技术 · 南京</p>
+
+      <div class="modal-row">
+        <div class="modal-row-info">
+          <div class="modal-row-label">手机号 / 电话</div>
+          <div class="modal-row-val">152 9430 6803</div>
+        </div>
+        <button type="button" class="modal-copy-btn" onclick="copyText('15294306803', '已复制电话：152 9430 6803')">复制</button>
       </div>
-    </section>
 
-    <!-- Band 01: Core Pillars & Key Outcomes (Soft Gray Band) -->
-    <section class="band band-soft" id="pillars-section">
-      <div class="container">
-        <div class="section-header centered">
-          <span class="section-tag">01 / CORE VALUE</span>
-          <h2 class="section-title">我能为团队带来的三大核心价值</h2>
-          <p class="section-desc">不空谈概念，聚焦真实业务提效、技术方案对齐与可量化的交付结果。</p>
+      <div class="modal-row">
+        <div class="modal-row-info">
+          <div class="modal-row-label">电子邮箱</div>
+          <div class="modal-row-val">dinaranurcahyani8477@gmail.com</div>
         </div>
-
-        <div class="pillars-grid">
-          <div class="pillar-card">
-            <div class="pillar-num">01 / 0–1 落地</div>
-            <h3>企业级 AI 产品全流程经验</h3>
-            2 年 AI 产品实战，完整经历从传统 BI 报表搭建到 BI 报表 AI 化升级、智能客服大模型落地的业务实践，熟悉需求调研、原型规划到上线推广全流程。</p>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-num">02 / 懂技术</div>
-            <h3>计算机背景，沟通成本低</h3>
-            计算机科学与技术本科出身，有 RAG 知识库整理、Agent 流程设计、Prompt 调优与效果测试的实操经验，能与算法、研发高效对齐并快速排查 Bad Case。</p>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-num">03 / 重结果</div>
-            <h3>强业务落地与内网合规意识</h3>
-            <p>熟悉电力行业复杂业务流、数据脱敏与内网安全部署，擅长用行业词典和错题评测把 AI 转化为真实降本增效成果。</p>
-          </div>
-        </div>
-
-        <div class="num-strip" id="numStrip">
-          <div class="num-head">
-            <span class="num-eyebrow">RESULTS IN NUMBERS</span>
-            <h2 class="num-title">数字说话</h2>
-            <p class="num-sub">过去两年，带进业务里的可验证结果。每个数字都标注了「从哪来、变成什么」。</p>
-          </div>
-          <div class="num-grid">
-            <div class="num-cell">
-              <div class="num-big"><span class="num-count" data-target="91" data-prefix="" data-suffix="%">0%</span></div>
-              <div class="num-cap">BI 查数准确率</div>
-              <div class="num-desc">初期约 65%，逐轮补齐指标知识库与错题集后提到 <b>91%</b></div>
-            </div>
-            <div class="num-cell">
-              <div class="num-big"><span class="num-count" data-target="15" data-suffix=" 分钟">0 分钟</span></div>
-              <div class="num-cap">常规报表制作时长</div>
-              <div class="num-desc">原来人工导表汇总要 <b>半天</b>，现在一句话生成</div>
-            </div>
-            <div class="num-cell">
-              <div class="num-big"><span class="num-count" data-target="93" data-suffix="%">0%</span></div>
-              <div class="num-cap">诉求自动分类准确率</div>
-              <div class="num-desc">覆盖六大场景、<b>200 余条</b>政策条款的客服知识库</div>
-            </div>
-            <div class="num-cell">
-              <div class="num-big"><span class="num-count" data-target="18" data-prefix="−" data-suffix="%">0%</span></div>
-              <div class="num-cap">试点营业厅投诉量</div>
-              <div class="num-desc">同比 <b>下降约 18%</b>，高风险诉求提前预警后介入</div>
-            </div>
-          </div>
-        </div>
+        <button type="button" class="modal-copy-btn" onclick="copyText('dinaranurcahyani8477@gmail.com', '已复制邮箱：dinaranurcahyani8477@gmail.com')">复制</button>
       </div>
-    </section>
 
-    <!-- Band 02: Dark High-Contrast Project Showcase -->
-    <section class="band band-dark" id="projects-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">02 / FEATURED PROJECTS</span>
-          <h2 class="section-title">代表项目与落地成果</h2>
-          <p class="section-desc">
-            南京奥途信息技术有限公司 · AI 产品经理（2024.10 — 2026.10），依托国网内网光明大模型，结合 RAG 知识库与 Agent 能力，完成传统 BI 到 AI 化升级、智能客服预警系统的完整业务落地。
-          </p>
-        </div>
-
-        <!-- Project 1: BI 报表平台 AI 化升级 -->
-        <article class="dark-project-card">
-          <div class="px-box">
-            <div class="px-box-title">SYSTEM ARCHITECTURE · BI × RAG × AGENT</div>
-            <div class="px-layers">
-              <div class="px-layer">
-                <span class="px-layer-badge">提问层</span>
-                <span class="px-layer-desc">一句话提问 · 主动反问 · 连续追问</span>
-              </div>
-              <div class="px-layer">
-                <span class="px-layer-badge mid">约束层</span>
-                <span class="px-layer-desc">RAG 指标知识库 + 口语别名与统一口径</span>
-              </div>
-              <div class="px-layer">
-                <span class="px-layer-badge llm">执行层</span>
-                <span class="px-layer-desc">Agent 拆解步骤 · 调用查数与绘图 · 自动画图出报表</span>
-              </div>
-            </div>
-          </div>
-          <div class="project-content">
-            <div class="project-meta">PROJECT 01 · 2024.10 — 2026.10 · AI 产品经理</div>
-            <h3 class="project-title">BI 报表平台 AI 化升级</h3>
-            <p class="project-lead">
-              传统 BI 虽统一了固定看板，但临时查数、跨维度分析仍需人工导表整理，耗时半天且易错。依托国网内网光明大模型，结合 RAG 知识库与 Agent 能力，实现“一句话提问查数、自动画图、一键生成报表”。
-            </p>
-            <div class="project-kpis">
-              <div class="kpi-box">
-                <div class="kpi-val">65% → 91%</div>
-                <div class="kpi-lbl">高频查数准确率</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">半天 → 15min</div>
-                <div class="kpi-lbl">常规报表制作时长</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">约 150 人</div>
-                <div class="kpi-lbl">服务业务骨干与管理层</div>
-              </div>
-            </div>
-            <ul class="project-points">
-              <li><strong>场景拆解：</strong>结合传统 BI 使用情况，梳理售电量、综合线损率、片区同比环比等高频临时查数与报表场景，输出需求文档与原型图并跟进研发测试上线。</li>
-              <li><strong>RAG 指标知识库：</strong>将高频电力指标的口语别名、统一定义、计算公式与表字段整理成结构化知识库，先查口径再由大模型查询分析，减少算错与胡编。</li>
-              <li><strong>Agent 与 Prompt：</strong>设计“理解问题—拆解步骤—调用查数与绘图工具—总结结果”的闭环，补充主动反问、连续追问与失败重试兜底；建立“收集错题—补知识库/调提示词—重新测试”的日常优化机制。</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">RAG 指标知识库</span>
-              <span class="tag">Agent 流程设计</span>
-              <span class="tag">Prompt 调优与评测</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2: 智能客服投诉预警系统 -->
-        <article class="dark-project-card reverse">
-          <div class="px-box">
-            <div class="px-box-title">RISK LOOP · 客服知识库与投诉预警闭环</div>
-            <div class="px-layers">
-              <div class="px-layer">
-                <span class="px-layer-badge">知识体系</span>
-                <span class="px-layer-desc">政策法规 · 业务规则 · 话术模板 · 案例红线</span>
-              </div>
-              <div class="px-layer">
-                <span class="px-layer-badge mid">分层预警</span>
-                <span class="px-layer-desc">强规则拦截 + 大模型识别隐性风险</span>
-              </div>
-              <div class="px-layer">
-                <span class="px-layer-badge llm">业务闭环</span>
-                <span class="px-layer-desc">识别 → 分级 → 自动派单</span>
-              </div>
-            </div>
-          </div>
-          <div class="project-content">
-            <div class="project-meta">PROJECT 02 · 2024.10 — 2026.10 · AI 产品经理</div>
-            <h3 class="project-title">智能客服投诉预警系统</h3>
-            <p class="project-lead">
-              客服热线日均工单量大，涵盖停电报修、电费质疑、充电桩催办、服务投诉等场景，此前分类与回复依赖人工，常在客户正式投诉后才补救。基于光明大模型与 RAG 知识库建设客服知识体系，实现工单辅助处理与高风险投诉提前预警。
-            </p>
-            <div class="project-kpis">
-              <div class="kpi-box">
-                <div class="kpi-val">93%</div>
-                <div class="kpi-lbl">诉求自动分类准确率</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">92%</div>
-                <div class="kpi-lbl">高风险诉求识别率</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">-35%</div>
-                <div class="kpi-lbl">单条诉求处理时长</div>
-              </div>
-            </div>
-            <ul class="project-points">
-              <li><strong>客服知识体系：</strong>按居民、商户企业、物业、新能源车主等服务对象拆分场景与直答/转人工边界，构建政策法规、业务规则、话术模板、案例红线四层知识结构，政策咨询一律依据条款作答并注明出处。</li>
-              <li><strong>标签与辅助回复：</strong>围绕故障报修、电费业务、业务办理、投诉举报、充电桩、咨询查询六大场景梳理三级标签体系，负责“自动分类、情绪识别、推荐回复”的需求与原型，在模板中固化禁诺复电时间、禁诺退费等合规红线。</li>
-              <li><strong>分层预警与 Agent 派单：</strong>落地“规则 + 大模型”分层预警，梳理医疗设备停电、24 小时重复停电、扬言外部投诉等强规则拦截条件，结合脱敏来电频次、停电记录、电费异常识别隐性风险，由 Agent 串联“识别—分级—自动派单”。</li>
-              <li><strong>试点结果：</strong>建成覆盖六大场景、<strong>200 余条政策条款</strong>的客服知识库；提前预警的高风险客户中 <strong>78%</strong> 得到有效化解，试点营业厅投诉量同比下降约 <strong>18%</strong>。</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">RAG 客服知识库</span>
-              <span class="tag">规则 + 大模型分层预警</span>
-              <span class="tag">Agent 自动派单</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3: 供电经营 BI 报表系统搭建 -->
-        <article class="dark-project-card">
-          <div class="px-box">
-            <div class="px-box-title">DATA FOUNDATION · 指标体系与固定报表</div>
-            <div class="px-layers">
-              <div class="px-layer">
-                <span class="px-layer-badge">口径层</span>
-                <span class="px-layer-desc">售电量 · 线损率 · 故障抢修 统一指标字典</span>
-              </div>
-              <div class="px-layer">
-                <span class="px-layer-badge mid">展示层</span>
-                <span class="px-layer-desc">经营看板 · 多维筛选 · 周/月报模板</span>
-              </div>
-              <div class="px-layer">
-                <span class="px-layer-badge llm">沉淀层</span>
-                <span class="px-layer-desc">业务指标字典 → 后续 RAG 知识库基础</span>
-              </div>
-            </div>
-          </div>
-          <div class="project-content">
-            <div class="project-meta">PROJECT 03 · 2024.10 — 2026.10 · 数据工程师</div>
-            <h3 class="project-title">供电经营 BI 报表系统搭建</h3>
-            <p class="project-lead">
-              营销、配网等业务数据分散在多个系统，管理层查看经营数据缺乏统一入口，日常周/月报依赖人工多系统导表汇总。项目搭建统一的传统 BI 经营看板与固定报表平台。
-            </p>
-            <div class="project-kpis">
-              <div class="kpi-box">
-                <div class="kpi-val">1 个入口</div>
-                <div class="kpi-lbl">统一经营数据看板</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">多系统 → 0</div>
-                <div class="kpi-lbl">手工导表汇总</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">AI 底座</div>
-                <div class="kpi-lbl">沉淀指标字典支撑后续升级</div>
-              </div>
-            </div>
-            <ul class="project-points">
-              <li><strong>指标口径与需求：</strong>配合业务部门梳理售电量、线损率、故障抢修等核心经营指标的计算口径与统计维度，输出统一指标字典与报表需求文档。</li>
-              <li><strong>看板与报表设计：</strong>负责经营看板、多维筛选查询及常规周/月报模板的原型设计与字段配置跟进，协调研发完成数据对接与测试上线。</li>
-              <li><strong>成果：</strong>完成核心经营指标标准化与固定报表上线，替代多系统手工汇总，减少跨部门口径不一致；前期沉淀的指标字典与数据结构，直接成为后续“BI 报表 AI 化升级”中 RAG 知识库建设的核心基础。</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">指标字典</span>
-              <span class="tag">经营看板</span>
-              <span class="tag">RAG 数据底座</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Internship: 南京青米软件 -->
-        <article class="dark-project-card reverse">
-          <div class="px-box">
-            <div class="px-box-title">INTERNSHIP · 白橡日记 App</div>
-            <div class="px-layers">
-              <div class="px-layer">
-                <span class="px-layer-badge">前端</span>
-                <span class="px-layer-desc">小程序端页面搭建与交互逻辑实现</span>
-              </div>
-              <div class="px-layer">
-                <span class="px-layer-badge mid">后端</span>
-                <span class="px-layer-desc">Python 业务模块、接口开发、数据表与 SQL</span>
-              </div>
-              <div class="px-layer">
-                <span class="px-layer-badge llm">协作</span>
-                <span class="px-layer-desc">接口联调 · 需求评审 · 缺陷修复</span>
-              </div>
-            </div>
-          </div>
-          <div class="project-content">
-            <div class="project-meta">INTERNSHIP · 2023.06 — 2023.09 · 软件开发实习生</div>
-            <h3 class="project-title">南京青米软件 · 白橡日记 App</h3>
-            <p class="project-lead">
-              技术栈 Python、Django / Flask、MySQL。在校期间的软件开发实习，从零参与一款日记类 App 的前后端功能开发与版本迭代。
-            </p>
-            <div class="project-kpis">
-              <div class="kpi-box">
-                <div class="kpi-val">3 个</div>
-                <div class="kpi-lbl">独立交付功能模块</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">20 项</div>
-                <div class="kpi-lbl">修复功能与接口缺陷</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">按时</div>
-                <div class="kpi-lbl">推动版本按计划发布</div>
-              </div>
-            </div>
-            <ul class="project-points">
-              <li><strong>开发实现：</strong>依据产品原型与 UI 设计稿完成前端/小程序端页面搭建与交互逻辑；基于 Python 完成后端业务模块与接口开发，参与数据表设计与 SQL 编写。</li>
-              <li><strong>联调与协作：</strong>负责前后端接口对接与异常状态处理，主动与两端对齐字段与状态定义，问题在提测前解决，减少返工。</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">Python</span>
-              <span class="tag">Django / Flask</span>
-              <span class="tag">MySQL</span>
-            </div>
-          </div>
-        </article>
-
-    <!-- Band 03: Personal Product Demo + Resume (Crisp White Band) -->
-    <section class="band band-white" id="demo-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">03 / PRODUCT DEMO</span>
-          <h2 class="section-title">我自己做的小产品</h2>
-          <p class="section-desc">工作之外自己动手做的小产品，还有一个 AI 内容工作流案例，点开就能看。</p>
-        </div>
-
-        <a class="demo-card" href="app/" target="_blank" rel="noopener" aria-label="打开体验 嚼两口">
-          <div class="demo-left">
-            <div class="demo-icon" aria-hidden="true">🍚</div>
-            <div class="demo-info">
-              <h3>嚼两口</h3>
-              <p>随便嚼两口，随便聊聊 · 轻量级 AI 情绪陪伴体验 Demo</p>
-            </div>
-          </div>
-          <span class="demo-go">打开体验 →</span>
-        </a>
-        <p class="demo-hint">手机打开体验最好 · 演示账号 13800000001 / Sx123456</p>
-
-        <a class="demo-card" href="unheard/" target="_blank" rel="noopener" aria-label="观看 UNHEARD 唱片百科演示" style="margin-top: 16px;">
-          <div class="demo-left">
-            <div class="demo-icon" aria-hidden="true">💿</div>
-            <div class="demo-info">
-              <h3>UNHEARD · 唱片百科 App 原型</h3>
-              <p>独立产品设计 / 前端交互原型 · 扫封面查唱片、城市唱片地图找店、社区分享听片笔记，5 个页面零依赖原生前端实现</p>
-            </div>
-          </div>
-          <span class="demo-go">观看演示 →</span>
-        </a>
-        <p class="demo-hint">演示模式：点按只展示界面动效，随后自动回到初始状态；纯前端原型，演示数据</p>
-
-        <a class="demo-card" href="sop-demo/" target="_blank" rel="noopener" aria-label="观看 视频剪辑 SOP 案例演示" style="margin-top: 16px;">
-          <div class="demo-left">
-            <div class="demo-icon" aria-hidden="true">🎬</div>
-            <div class="demo-info">
-              <h3>视频剪辑 SOP · 工作流演示</h3>
-              <p>长录像 → 竖屏短视频 → 定时发布 → 数据复盘 · 一条把 AI 与人工关卡串起来的本地内容流水线</p>
-            </div>
-          </div>
-          <span class="demo-go">查看演示 →</span>
-        </a>
-        <p class="demo-hint">演示页面，只展示界面与流程，数据为公开快照，不能操作</p>
-
-        <a class="demo-card" href="soundweave/" target="_blank" rel="noopener" aria-label="打开体验 声织 SoundWeave 心率助眠音乐" style="margin-top: 16px;">
-          <div class="demo-left">
-            <div class="demo-icon" aria-hidden="true">🎵</div>
-            <div class="demo-info">
-              <h3>声织 SoundWeave · 会听心跳的助眠音乐</h3>
-              <p>戴着手表躺下，不用选歌：心率带着钢琴节奏慢慢变慢，入睡后自动淡出；纯前端本地实时合成，另附安卓版 APK</p>
-            </div>
-          </div>
-          <span class="demo-go">打开体验 →</span>
-        </a>
-        <p class="demo-hint">点「开始演示」即可体验心率联动；音乐在本地实时合成，不上传数据</p>
+      <div class="modal-actions">
+        <a href="mailto:dinaranurcahyani8477@gmail.com" class="primary">直接发邮件</a>
+        <button type="button" class="secondary" onclick="closeContactModal(); window.print();">保存 PDF 简历</button>
       </div>
-    </section>
-
-    <section class="band band-white" id="resume-section" style="padding-top: 24px;">
-      <div class="container">
-        <div class="resume-header-bar">
-          <div class="section-header">
-            <span class="section-tag">04 / CURRICULUM VITAE</span>
-            <h2 class="section-title">个人简历概览</h2>
-            <p class="section-desc">结构化呈现基本信息、能力矩阵与核心优势，支持一键导出 PDF 简历。</p>
-          </div>
-          <div class="no-print">
-            <button type="button" class="btn-primary" id="btn-print-resume">打印 / 导出 PDF 简历</button>
-          </div>
-        </div>
-
-        <div class="resume-grid">
-          <div class="resume-panel">
-            <div class="resume-panel-title">基本信息与联系方式</div>
-            <div class="resume-item">
-              <div class="meta-line">姓名 / 岗位</div>
-              <h4>王毅 · AI 产品经理</h4>
-              <p>2 年企业级 AI 产品经验，完整经历传统 BI 报表搭建到 AI 化升级、智能客服大模型落地。</p>
-            </div>
-            <div class="resume-item">
-              <div class="meta-line">学历 / 专业</div>
-              <h4>本科 · 计算机科学与技术</h4>
-              <p>具备扎实的计算机专业基础，具备前后端开发实习经历，和大模型应用团队沟通顺畅。</p>
-            </div>
-            <div class="resume-item">
-              <div class="meta-line">联系电话</div>
-              <h4>152 9430 6803</h4>
-              <p>欢迎交流 AI 产品岗机会与企业级大模型落地实践。</p>
-            </div>
-            <div class="resume-item">
-              <div class="meta-line">联系邮箱</div>
-              <h4>dinaranurcahyani8477@gmail.com</h4>
-              <p>投递与合作均可直接邮件联系。</p>
-            </div>
-          </div>
-
-          <div class="resume-panel">
-            <div class="resume-panel-title">核心能力矩阵</div>
-            <div class="skill-bars">
-              <div class="skill-row">
-                <div class="skill-row-top"><span>AI 产品 0–1 规划与原型设计</span><span>95%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width: 95%"></div></div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-row-top"><span>对话式数据分析与指标口径</span><span>93%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width: 93%"></div></div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-row-top"><span>RAG 知识库与防幻觉评测</span><span>92%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width: 92%"></div></div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-row-top"><span>规则 + 预测 + LLM 混合策略</span><span>90%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width: 90%"></div></div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-row-top"><span>企业内网部署与隐私脱敏</span><span>88%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width: 88%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="resume-panel">
-            <div class="resume-panel-title">个人优势</div>
-            <div class="resume-item">
-              <h4>完整业务落地经验</h4>
-              <p>完整经历过传统 BI 报表搭建到 AI 化升级、智能客服大模型落地，熟悉需求整理、画原型、跟进研发上线。</p>
-            </div>
-            <div class="resume-item">
-              <h4>有 RAG / Agent / Prompt 实操</h4>
-              <p>有 RAG 知识库整理、Agent 流程设计、Prompt 调优与回答效果测试的实操经验。</p>
-            </div>
-            <div class="resume-item">
-              <h4>懂技术、沟通成本低</h4>
-              <p>计算机专业出身，有 Python / Django 开发实习经历，能快速与算法、研发对齐并排查大模型“答不准”问题。</p>
-            </div>
-            <div class="resume-item">
-              <h4>强业务落地与结果导向</h4>
-              <p>熟悉企业复杂业务场景与内网安全部署，擅长把 AI 能力转化为降本增效的真实成果。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 04: 20 Articles (Soft Gray Band) -->
-    <section class="band band-soft" id="articles-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">05 / WRITING &amp; NOTES</span>
-          <h2 class="section-title">深度文章与实践笔记（2025 — 2026）</h2>
-          <p class="section-desc">
-            按时间线记录这两年在电力行业 AI 落地、Agent / RAG 实践与行业观察中的真实复盘，共 20 篇，点击卡片阅读全文。
-          </p>
-        </div>
-
-        <div class="articles-filter-bar" id="articles-filter-bar" role="tablist" aria-label="文章分类筛选">
-          <button type="button" class="filter-btn active" data-category="all" role="tab">全部（20）</button>
-          <button type="button" class="filter-btn" data-category="电力行业 AI" role="tab">电力行业 AI</button>
-          <button type="button" class="filter-btn" data-category="Agent 与 RAG" role="tab">Agent 与 RAG</button>
-          <button type="button" class="filter-btn" data-category="AI 行业观察" role="tab">AI 行业观察</button>
-          <button type="button" class="filter-btn" data-category="产品踩坑复盘" role="tab">产品踩坑复盘</button>
-        </div>
-
-        <div class="articles-grid" id="articles-grid"></div>
-
-        <div class="articles-more-wrap" id="articles-more-wrap">
-          <button type="button" class="btn-secondary" id="btn-toggle-articles">展开全部 20 篇文章</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="brand-name">王毅 · AI 产品经理</span>
-        <p>© 2026 Wang Yi · 152 9430 6803 · 南京</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/tianCaizhongdang/jianli" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="#projects-section">代表项目</a>
-        <a href="#resume-section">个人简历</a>
-        <a href="#articles-section">深度文章</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Article Reader Modal -->
-  <div class="modal-overlay" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" id="modal-close" aria-label="关闭文章">×</button>
-      <div class="modal-meta" id="modal-meta"></div>
-      <h3 class="modal-title" id="modal-title"></h3>
-      <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">已复制到剪贴板</span>
+  </div>
 
-  <script src="articles.js"></script>
-  <script src="main.js?v=20261218"></script>
+  <script>
+    // 1. Reusable 40-tick SVG Gauge renderer (matches Convix spec exactly)
+    function renderGauge(svgId, percent, color, centerText) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      const total = 40;
+      const activeCount = Math.round((Math.max(0, Math.min(100, percent)) / 100) * total);
+      const cx = 100, cy = 100, outerR = 80, innerR = 70;
+      const ns = 'http://www.w3.org/2000/svg';
+      svg.innerHTML = '';
+
+      for (let i = 0; i < total; i++) {
+        const angle = Math.PI + (i / (total - 1)) * Math.PI;
+        const x1 = cx + innerR * Math.cos(angle);
+        const y1 = cy + innerR * Math.sin(angle);
+        const x2 = cx + outerR * Math.cos(angle);
+        const y2 = cy + outerR * Math.sin(angle);
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', x1.toFixed(2));
+        line.setAttribute('y1', y1.toFixed(2));
+        line.setAttribute('x2', x2.toFixed(2));
+        line.setAttribute('y2', y2.toFixed(2));
+        line.setAttribute('stroke', i < activeCount ? color : '#d4d4d8');
+        line.setAttribute('stroke-width', '2.5');
+        line.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(line);
+      }
+
+      const txt = document.createElementNS(ns, 'text');
+      txt.setAttribute('x', '100');
+      txt.setAttribute('y', '104');
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('font-size', '22');
+      txt.setAttribute('font-weight', '700');
+      txt.setAttribute('fill', '#0b0f1a');
+      txt.textContent = centerText || (percent + '%');
+      svg.appendChild(txt);
+    }
+
+    // 2. Hero Card 1 Toggle
+    const metricStates = {
+      accuracy: {
+        title: '查询准确率',
+        period: '国网 AI 化升级',
+        value: '91%',
+        deltaClass: 'delta-pill positive',
+        deltaText: '初期约 65% → 91%',
+        caption: '平均 5 秒内返回分析结果',
+        top: '高频场景查数准确率',
+        gaugeVal: 91,
+        gaugeColor: '#ef4d23',
+        gaugeLabel: '91%',
+        min: '初期 65%',
+        max: '100%'
+      },
+      efficiency: {
+        title: '报表提效',
+        period: '一句话生成报表',
+        value: '15 分钟',
+        deltaClass: 'delta-pill orange',
+        deltaText: '原需半天人工导表',
+        caption: '稳定服务约 150 位业务骨干及管理层',
+        top: '常规报表耗时大幅压缩',
+        gaugeVal: 94,
+        gaugeColor: '#ef4d23',
+        gaugeLabel: '~94%',
+        min: '按半天≈4h',
+        max: '15 分钟'
+      }
+    };
+
+    function switchMetricCard(key, btn) {
+      const s = metricStates[key];
+      if (!s) return;
+      document.getElementById('mTitle').textContent = s.title;
+      document.getElementById('mPeriod').textContent = s.period;
+      document.getElementById('mValue').textContent = s.value;
+      const d = document.getElementById('mDelta');
+      d.className = s.deltaClass;
+      d.innerHTML = (key === 'accuracy'
+        ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> '
+        : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg> ')
+        + s.deltaText;
+      document.getElementById('mCaption').textContent = s.caption;
+      document.getElementById('mGaugeTop').textContent = s.top;
+      document.getElementById('mMin').textContent = s.min;
+      document.getElementById('mMax').textContent = s.max;
+      renderGauge('gauge1', s.gaugeVal, s.gaugeColor, s.gaugeLabel);
+
+      btn.parentElement.querySelectorAll('button').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    // 3. Hero Card 3 Toggle
+    function switchDemoCard(mode, btn) {
+      const chips = document.getElementById('demoMiniChips');
+      if (mode === 'demos') {
+        document.getElementById('dTitle').textContent = '个人作品集 (Demos)';
+        document.getElementById('dPeriod').textContent = '可在线体验';
+        document.getElementById('dValue').textContent = '4 个';
+        document.getElementById('dDelta').textContent = '已部署上线';
+        document.getElementById('dDelta').className = 'delta-pill orange';
+        document.getElementById('dCaption').textContent = '独立设计与前端原型演示集合';
+        renderGauge('gauge2', 100, '#ef4d23', '4/4');
+        chips.innerHTML = [
+          ['嚼两口 ↗', 'https://tiancaizhongdang.github.io/jianli/app/'],
+          ['UNHEARD ↗', 'https://tiancaizhongdang.github.io/jianli/unheard/'],
+          ['剪辑 SOP ↗', 'https://tiancaizhongdang.github.io/jianli/sop-demo/'],
+          ['SoundWeave ↗', 'https://tiancaizhongdang.github.io/jianli/soundweave/']
+        ].map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="mini-chip">${label}</a>`).join('');
+      } else {
+        document.getElementById('dTitle').textContent = '核心技术栈';
+        document.getElementById('dPeriod').textContent = 'BI → AI 落地';
+        document.getElementById('dValue').textContent = '近 2 年';
+        document.getElementById('dDelta').textContent = '计算机专业';
+        document.getElementById('dDelta').className = 'delta-pill neutral';
+        document.getElementById('dCaption').textContent = '覆盖方案设计、知识库调优与联调';
+        renderGauge('gauge2', 75, '#9ca3af', '3 大域');
+        chips.innerHTML = ['RAG 知识库', 'Agent 流程', 'Prompt 调优', 'Python / SQL']
+          .map(t => `<a href="#skills" class="mini-chip">${t}</a>`).join('');
+      }
+
+      btn.parentElement.querySelectorAll('button').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    // 4. Hero Card 2 Quick Form
+    function handleDimensionChange(val) {
+      const sel = document.getElementById('quickSection');
+      if (val === 'rag' || val === 'agent') {
+        sel.value = '#projects';
+      } else if (val === 'demo') {
+        sel.value = '#demos';
+      }
+    }
+
+    function jumpToSelected() {
+      const val = document.getElementById('quickSection').value;
+      const target = document.querySelector(val);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      const dim = document.getElementById('focusDimension').value;
+      if (val === '#projects') {
+        const tabs = document.querySelectorAll('.step-tab');
+        if (dim === 'rag' && tabs[1]) selectChainStep(1, tabs[1]);
+        if (dim === 'agent' && tabs[2]) selectChainStep(2, tabs[2]);
+      }
+    }
+
+    function resetQuickForm() {
+      document.getElementById('quickSection').value = '#demos';
+      document.getElementById('focusDimension').value = 'rag';
+      showToast('已重置快速筛选');
+    }
+
+    // 5. Demo Filtering
+    function filterDemos(category, btn) {
+      btn.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.demo-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 6. 4-Layer Chain Detail Panel
+    const chainSteps = [
+      {
+        title: '01 · 提问层：高频场景优先级',
+        desc: '结合前期传统 BI 的使用频率，先聚焦售电量、综合线损率、片区同比环比等临时查数与报表场景，并明确什么问题直接回答、什么问题先反问澄清。',
+        tags: ['高频场景拆解', '主动反问', '连续追问', '边界收敛']
+      },
+      {
+        title: '02 · 口径层：RAG 指标知识库',
+        desc: '将前期沉淀的指标体系结构化入库，涵盖电力指标的口语别名、统一定义、计算公式与对应表字段。提问时先检索知识库锁定口径，减少大模型“算错”与“胡编”。',
+        tags: ['口语别名映射', '统一计算公式', '字段关联', '维护规范']
+      },
+      {
+        title: '03 · 取数层：Agent 调用与兜底',
+        desc: '设计“理解问题—拆解步骤—调用数据查询与绘图工具—总结结果”执行闭环，针对工具调用失败、超时或查无数据场景补充自动重试和清晰提示兜底机制。',
+        tags: ['工具编排', '自动重试', '错误提示兜底', '平均 5s 内响应']
+      },
+      {
+        title: '04 · 成表层：Prompt 调优与回归评测',
+        desc: '结合业务示例优化 Prompt 与报表输出模板，将线上错题按链路节点归因分类，沉淀高频业务测试题集，建立周迭代回归机制确保持续稳定。',
+        tags: ['Prompt + 示例', '错题归因', '高频测试集', '周迭代回归']
+      }
+    ];
+
+    function selectChainStep(idx, btn) {
+      const item = chainSteps[idx];
+      if (!item) return;
+      document.getElementById('chainDetail').innerHTML = `
+        <h4>${item.title}</h4>
+        <p>${item.desc}</p>
+        <div class="step-bullets">
+          ${item.tags.map(t => `<span class="tag-pill accent">${t}</span>`).join('')}
+        </div>
+      `;
+      if (btn) {
+        btn.parentElement.querySelectorAll('.step-tab').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      }
+    }
+
+    // 7. Mini Flow Simulator (explicitly labeled as conceptual illustration)
+    const simCases = [
+      `<div><span class="sim-tag">[提问]</span> 查一下各片区本月售电量同比情况</div>
+       <div><span class="sim-tag">[口径]</span> 命中 RAG：售电量 → 统一指标定义 / 同比公式 / 对应表字段</div>
+       <div><span class="sim-tag">[取数]</span> 调用查数与绘图工具 → 汇总各片区维度数据</div>
+       <div><span class="sim-tag">[成表]</span> 输出柱状对比图 + 口径说明，支持继续追问明细</div>`,
+      `<div><span class="sim-tag">[提问]</span> 综合线损率最近波动是不是变大了？</div>
+       <div><span class="sim-tag">[口径]</span> 命中 RAG：综合线损率 → 确认供电量与售电量计算口径</div>
+       <div><span class="sim-tag">[取数]</span> 对比近期趋势；若工具超时自动重试一次并兜底提示</div>
+       <div><span class="sim-tag">[成表]</span> 生成趋势折线图与异常时间区间提示（平均 ≤ 5 秒）</div>`,
+      `<div><span class="sim-tag">[提问]</span> “帮我把上个月的数据导成报表”</div>
+       <div><span class="sim-tag">[识别]</span> 缺少核心指标与片区范围，暂不盲目取数</div>
+       <div><span class="sim-tag">[反问]</span> 主动引导选择：售电量 / 综合线损率 / 故障抢修及区域维度</div>
+       <div><span class="sim-tag">[成表]</span> 用户确认后一键生成固定模板报表，减少人工返工</div>`
+    ];
+
+    function selectSim(idx, btn) {
+      document.getElementById('simOutput').innerHTML = simCases[idx] || '';
+      if (btn) {
+        btn.parentElement.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    // 8. Copy helper + Toast
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('请手动复制：' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 9. Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // 10. Contact Modal
+    const contactModal = document.getElementById('contactModal');
+    function openContactModal() {
+      contactModal.classList.add('open');
+    }
+    function closeContactModal() {
+      contactModal.classList.remove('open');
+    }
+    function handleModalBackdrop(e) {
+      if (e.target === contactModal) closeContactModal();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeContactModal();
+        closeMobileMenu();
+      }
+    });
+
+    // 11. Scroll Shadow + Active Nav Indicator
+    const navShell = document.getElementById('navShell');
+    const sectionIds = ['home', 'demos', 'projects', 'skills', 'experience'];
+    const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 36) {
+        navShell.classList.add('scrolled');
+      } else {
+        navShell.classList.remove('scrolled');
+      }
+
+      let current = 'home';
+      const offset = 160;
+      sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= offset) {
+          current = id;
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.section === current);
+      });
+    }, { passive: true });
+
+    // Initialize gauges and interactive panels
+    renderGauge('gauge1', 91, '#ef4d23', '91%');
+    renderGauge('gauge2', 100, '#ef4d23', '4/4');
+    selectChainStep(0, document.querySelector('.step-tab'));
+    selectSim(0, document.querySelector('.sim-btn'));
+  </script>
 </body>
 </html>
